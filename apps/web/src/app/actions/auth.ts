@@ -13,7 +13,7 @@ export async function signUpAction(data : { firstname: string, lastname: string,
     throw new Error("Passwords do not match");
   }
 
-  await auth.api.signUpEmail({
+  const result = await auth.api.signUpEmail({
     body: {
       email,
       password,
@@ -21,22 +21,18 @@ export async function signUpAction(data : { firstname: string, lastname: string,
     },
   });
 
-  const session = await auth.api.getSession({
-    headers: await headers(), 
-  });
-
-  if (!session) {
-    throw new Error("No session found after sign-up");
+  if (!result.user) {
+    throw new Error("Failed to create user");
   }
   
   await prisma.users.create({
     data: {
-      id: session.user.id,
+      id: result.user.id,
       email : email,
       firstname : firstname,
       lastname : lastname,
-      created_at: new Date(),
-      updated_at: new Date(),
+      created_at: result.user.createdAt,
+      updated_at: result.user.updatedAt,
     },
   });
 
