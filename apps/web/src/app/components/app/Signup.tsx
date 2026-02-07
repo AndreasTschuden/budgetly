@@ -17,9 +17,22 @@ export function Signup() {
     formState: { errors },
   } = useForm<SignUpFormData>({ resolver: zodResolver(signupUser) });
 
+  const onSubmit = async (data: SignUpFormData) => {
+    setLoading(true);
+    setError(null);
+    try {
+      await signUpAction(data);
+    } catch (err: unknown) {
+      const maybeError = err as { message?: string } | undefined;
+      setError(maybeError?.message || "An unexpected error occurred during Sign up.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
     <form
-      onSubmit={handleSubmit(signUpAction)}
+      onSubmit={handleSubmit(onSubmit)}
       className="flex flex-col gap-3 w-96"
     >
       <div className="grid grid-cols-2 gap-3">
@@ -99,11 +112,13 @@ export function Signup() {
           {errors.confirmPassword.message}
         </p>
       )}
+      {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
       <button
         type="submit"
+        disabled={loading}
         className="w-full bg-blue-600 text-white rounded-md px-4 py-2 text-sm font-medium  hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50"
       >
-        Sign Up
+        {loading ? "Loading..." : "Sign Up"}
       </button>
     </form>
   );

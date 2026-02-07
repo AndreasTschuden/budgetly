@@ -32,9 +32,9 @@ export async function signUpAction(data : { firstname: string, lastname: string,
   await prisma.users.create({
     data: {
       id: session.user.id,
-      email,
-      firstname,
-      lastname,
+      email : email,
+      firstname : firstname,
+      lastname : lastname,
       created_at: new Date(),
       updated_at: new Date(),
     },

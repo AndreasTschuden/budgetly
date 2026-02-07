@@ -90,7 +90,6 @@ model users {
   email      String
   firstname  String
   lastname   String?
-  age        Int?
   created_at DateTime
   updated_at DateTime
 
