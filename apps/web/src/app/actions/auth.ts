@@ -54,8 +54,6 @@ export async function signInAction(data: { email: string; password: string }) {
       },
     });
   } catch (err: unknown) {
-    console.error("Sign-in error:", err);
-    // If it's a known auth error → redirect to error page
     const maybeAuthError = err as { code?: string } | undefined;
     if (maybeAuthError?.code === "INVALID_CREDENTIALS") {
       redirect("/error?message=Invalid email or password");
