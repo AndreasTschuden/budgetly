@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
-export async function signUpAction(data : { firstname: string, lastname: string, email: string, password: string, confirmPassword: string }) {
+export async function signUpAction(data : SignUpType) {
   const { firstname, lastname, email, password, confirmPassword }  = data;
   const name = `${firstname} ${lastname}`;
 
@@ -39,7 +39,7 @@ export async function signUpAction(data : { firstname: string, lastname: string,
   redirect("/");
 }
 
-export async function signInAction(data: { email: string; password: string }) {
+export async function signInAction(data: SignInType) {
   const { email, password } = data;
 
   try {

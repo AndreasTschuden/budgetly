@@ -1,22 +1,33 @@
-import React from 'react'
-import { Signin } from '@/app/components/app/Signin'
-import { Signup } from '@/app/components/app/Signup'
+import Login from "@/components/app/Login"
+import { GalleryVerticalEnd } from "lucide-react"
 
 
-const page = async () => {
 
+export default function LoginPage() {
   return (
-    <div className='flex flex-col items-center justify-center h-screen gap-4 lg:flex-row'>
-        <div>
-            <h1 className="text-2xl font-bold">Login</h1>
-        <Signin />
+    <div className="grid min-h-svh lg:grid-cols-2">
+      <div className="flex flex-col gap-4 p-6 md:p-10">
+        <div className="flex justify-center gap-2 md:justify-start">
+          <a href="#" className="flex items-center gap-2 font-medium">
+            <div className="bg-primary text-primary-foreground flex size-6 items-center justify-center rounded-md">
+              <GalleryVerticalEnd className="size-4" />
+            </div>
+            Budgetly
+          </a>
         </div>
-        <div>
-            <h1 className="text-2xl font-bold">Sign Up</h1>
-        <Signup />
+        <div className="flex flex-1 items-center justify-center">
+          <div className="w-full max-w-xs">
+            <Login />
+          </div>
         </div>
+      </div>
+      <div className="bg-muted relative hidden lg:block">
+        <img
+          src="https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+          alt="Image"
+          className="absolute inset-0 h-full w-full object-cover "
+        />
+      </div>
     </div>
   )
 }
-
-export default page
