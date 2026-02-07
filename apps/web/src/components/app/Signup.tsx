@@ -14,8 +14,11 @@ import {
   FieldDescription,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 
 export function Signup() {
+  const { executeRecaptcha } = useGoogleReCaptcha();
+
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -29,7 +32,38 @@ export function Signup() {
 
   const onSubmit = async (data: SignUpFormData) => {
     setLoading(true);
-    setError(null);
+  setError(null);
+
+  if (!executeRecaptcha) {
+    setError("ReCAPTCHA ist noch nicht geladen. Bitte erneut versuchen.");
+    setLoading(false);
+    return;
+  }
+
+  const token = await executeRecaptcha("signup");
+
+  if (!token) {
+    setError("ReCAPTCHA konnte kein Token erzeugen");
+    setLoading(false);
+    return;
+  }
+
+  const response = await fetch("/api/verify-recaptcha", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ token }),
+  });
+
+  const result = await response.json();
+
+  if (!result.success) {
+    setError("ReCAPTCHA verification failed");
+    setLoading(false);
+    return;
+  }else {
+    console.log("ReCAPTCHA verification succeeded with score:", result);
+  }
+
     try {
       await signUpAction(data);
     } catch (err: unknown) {

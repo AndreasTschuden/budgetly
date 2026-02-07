@@ -23,7 +23,6 @@ import { Input } from "@/components/ui/input";
 export function Signin() {
 
   const { executeRecaptcha } = useGoogleReCaptcha();
-  console.log("HOOK RESULT:", useGoogleReCaptcha());
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
