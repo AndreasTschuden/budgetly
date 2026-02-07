@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
 
 export async function signUpAction(data : { firstname: string, lastname: string, email: string, password: string, confirmPassword: string }) {
   const { firstname, lastname, email, password, confirmPassword }  = data;
@@ -19,6 +20,26 @@ export async function signUpAction(data : { firstname: string, lastname: string,
       name,
     },
   });
+
+  const session = await auth.api.getSession({
+    headers: await headers(), 
+  });
+
+  if (!session) {
+    throw new Error("No session found after sign-up");
+  }
+  
+  await prisma.users.create({
+    data: {
+      id: session.user.id,
+      email,
+      firstname,
+      lastname,
+      created_at: new Date(),
+      updated_at: new Date(),
+    },
+  });
+
   redirect("/");
 }
 
