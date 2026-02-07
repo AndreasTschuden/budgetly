@@ -34,6 +34,9 @@ export function Signup() {
       await signUpAction(data);
     } catch (err: unknown) {
       const maybeError = err as { message?: string } | undefined;
+      if(maybeError?.message === "NEXT_REDIRECT") {
+        return;
+      }
       setError(maybeError?.message || "An unexpected error occurred during Sign up.");
     } finally {
       setLoading(false);
@@ -112,7 +115,7 @@ export function Signup() {
           placeholder="••••••••"
           autoComplete="new-password"
           {...register("confirmPassword")}
-          className={errors.confirmPassword ? "border-red-500" : ""}
+          className={errors.confirmPassword ? "border-red-400" : ""}
         />
         {errors.confirmPassword && (
           <p className="text-red-500 text-sm mt-1">{errors.confirmPassword.message}</p>

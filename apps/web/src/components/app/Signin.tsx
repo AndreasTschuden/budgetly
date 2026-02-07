@@ -6,7 +6,12 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { signinUser } from "@/lib/zod";
 import { SignInFormData } from "@/lib/zod";
 import { useState } from "react";
+import { useGoogleReCaptcha } from 'react-google-recaptcha-v3';
 
+import {
+    useExecuteReCaptcha,
+    useSkipInjectionDelay,
+} from '@rusted/react-recaptcha-v3'
 import { Button } from "@/components/ui/button";
 import {
   Field,
@@ -16,6 +21,10 @@ import {
 import { Input } from "@/components/ui/input";
 
 export function Signin() {
+
+  const { executeRecaptcha } = useGoogleReCaptcha();
+  console.log("HOOK RESULT:", useGoogleReCaptcha());
+
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -28,17 +37,50 @@ export function Signin() {
   });
 
   const onSubmit = async (data: SignInFormData) => {
-    setLoading(true);
-    setError(null);
-    try {
-      await signInAction(data);
-    } catch (err: unknown) {
-      const maybeError = err as { message?: string } | undefined;
-      setError(maybeError?.message || "An unexpected error occurred during sign in.");
-    } finally {
-      setLoading(false);
+  setLoading(true);
+  setError(null);
+
+  if (!executeRecaptcha) {
+    setError("ReCAPTCHA ist noch nicht geladen. Bitte erneut versuchen.");
+    setLoading(false);
+    return;
+  }
+
+  const token = await executeRecaptcha("signin");
+
+  if (!token) {
+    setError("ReCAPTCHA konnte kein Token erzeugen");
+    setLoading(false);
+    return;
+  }
+
+  const response = await fetch("/api/verify-recaptcha", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ token }),
+  });
+
+  const result = await response.json();
+
+  if (!result.success) {
+    setError("ReCAPTCHA verification failed");
+    setLoading(false);
+    return;
+  }else {
+    console.log("ReCAPTCHA verification succeeded with score:", result);
+  }
+
+  try {
+    await signInAction(data);
+  } catch (err: unknown) {
+    const maybeError = err as { message?: string };
+    if (maybeError?.message !== "NEXT_REDIRECT") {
+      setError(maybeError?.message || "Sign in failed");
     }
-  };
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">

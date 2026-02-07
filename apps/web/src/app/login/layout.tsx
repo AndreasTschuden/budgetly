@@ -4,7 +4,7 @@ import "@/app/globals.css";
 
 export const metadata: Metadata = {
   title: "Login - Budgetly",
-  description: "Login to your Budgetly account",
+  description: "Login to your TradePortal account",
 };
 
 export default function RootLayout({

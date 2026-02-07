@@ -8,7 +8,8 @@ import {
   FieldDescription,
 } from "@/components/ui/field";
 import { Signup } from './Signup';
-import { HandCoins, PiggyBank } from 'lucide-react';
+import { PiggyBank } from 'lucide-react';
+
 
 const Login = () => {
 
