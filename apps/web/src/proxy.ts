@@ -4,7 +4,6 @@ import { auth } from "@/lib/auth";
 const PUBLIC_ROUTES = ["/login"];
 
 export async function proxy(request: NextRequest) {
-
   const { pathname } = request.nextUrl;
 
   if (PUBLIC_ROUTES.includes(pathname)) {
@@ -12,7 +11,7 @@ export async function proxy(request: NextRequest) {
   }
 
   const session = await auth.api.getSession({
-    headers: request.headers, 
+    headers: request.headers,
   });
 
   if (!session) {

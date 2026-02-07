@@ -1,6 +1,6 @@
 import { Inter } from "next/font/google";
 import "./globals.css";
-import  ReCaptchaProvider  from "@/components/app/ReCaptchaProvider";
+import ReCaptchaProvider from "@/components/app/ReCaptchaProvider";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -19,12 +19,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={inter.variable}
-      >
-        <ReCaptchaProvider>
-          {children}
-        </ReCaptchaProvider>
+      <body className={inter.variable}>
+        <ReCaptchaProvider>{children}</ReCaptchaProvider>
       </body>
     </html>
   );

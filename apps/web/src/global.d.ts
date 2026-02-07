@@ -1,15 +1,14 @@
-declare module '*.css'
-
+declare module "*.css";
 
 type SignUpType = {
-    email: string;
-    password: string;
-    confirmPassword: string;
-    firstname: string;
-    lastname: string;
-}
+  email: string;
+  password: string;
+  confirmPassword: string;
+  firstname: string;
+  lastname: string;
+};
 
 type SignInType = {
-    email: string;
-    password: string;
-}
+  email: string;
+  password: string;
+};

@@ -8,11 +8,7 @@ import { signupUser } from "@/lib/zod";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import {
-  Field,
-  FieldLabel,
-  FieldDescription,
-} from "@/components/ui/field";
+import { Field, FieldLabel, FieldDescription } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 
@@ -32,46 +28,48 @@ export function Signup() {
 
   const onSubmit = async (data: SignUpFormData) => {
     setLoading(true);
-  setError(null);
+    setError(null);
 
-  if (!executeRecaptcha) {
-    setError("ReCAPTCHA ist noch nicht geladen. Bitte erneut versuchen.");
-    setLoading(false);
-    return;
-  }
+    if (!executeRecaptcha) {
+      setError("ReCAPTCHA ist noch nicht geladen. Bitte erneut versuchen.");
+      setLoading(false);
+      return;
+    }
 
-  const token = await executeRecaptcha("signup");
+    const token = await executeRecaptcha("signup");
 
-  if (!token) {
-    setError("ReCAPTCHA konnte kein Token erzeugen");
-    setLoading(false);
-    return;
-  }
+    if (!token) {
+      setError("ReCAPTCHA konnte kein Token erzeugen");
+      setLoading(false);
+      return;
+    }
 
-  const response = await fetch("/api/verify-recaptcha", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ token }),
-  });
+    const response = await fetch("/api/verify-recaptcha", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token }),
+    });
 
-  const result = await response.json();
+    const result = await response.json();
 
-  if (!result.success) {
-    setError("ReCAPTCHA verification failed");
-    setLoading(false);
-    return;
-  }else {
-    console.log("ReCAPTCHA verification succeeded with score:", result);
-  }
+    if (!result.success) {
+      setError("ReCAPTCHA verification failed");
+      setLoading(false);
+      return;
+    } else {
+      console.log("ReCAPTCHA verification succeeded with score:", result);
+    }
 
     try {
       await signUpAction(data);
     } catch (err: unknown) {
       const maybeError = err as { message?: string } | undefined;
-      if(maybeError?.message === "NEXT_REDIRECT") {
+      if (maybeError?.message === "NEXT_REDIRECT") {
         return;
       }
-      setError(maybeError?.message || "An unexpected error occurred during Sign up.");
+      setError(
+        maybeError?.message || "An unexpected error occurred during Sign up.",
+      );
     } finally {
       setLoading(false);
     }
@@ -90,7 +88,9 @@ export function Signup() {
             className={errors.firstname ? "border-red-500" : ""}
           />
           {errors.firstname && (
-            <p className="text-red-500 text-sm mt-1">{errors.firstname.message}</p>
+            <p className="text-red-500 text-sm mt-1">
+              {errors.firstname.message}
+            </p>
           )}
         </Field>
 
@@ -103,7 +103,9 @@ export function Signup() {
             className={errors.lastname ? "border-red-500" : ""}
           />
           {errors.lastname && (
-            <p className="text-red-500 text-sm mt-1">{errors.lastname.message}</p>
+            <p className="text-red-500 text-sm mt-1">
+              {errors.lastname.message}
+            </p>
           )}
         </Field>
       </div>
@@ -152,7 +154,9 @@ export function Signup() {
           className={errors.confirmPassword ? "border-red-400" : ""}
         />
         {errors.confirmPassword && (
-          <p className="text-red-500 text-sm mt-1">{errors.confirmPassword.message}</p>
+          <p className="text-red-500 text-sm mt-1">
+            {errors.confirmPassword.message}
+          </p>
         )}
       </Field>
 
@@ -161,7 +165,11 @@ export function Signup() {
 
       {/* Submit Button */}
       <Field>
-        <Button type="submit" disabled={loading} className="w-full bg-black text-white">
+        <Button
+          type="submit"
+          disabled={loading}
+          className="w-full bg-black text-white"
+        >
           {loading ? "Loading..." : "Sign Up"}
         </Button>
       </Field>

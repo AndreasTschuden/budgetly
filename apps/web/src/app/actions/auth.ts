@@ -5,8 +5,8 @@ import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
-export async function signUpAction(data : SignUpType) {
-  const { firstname, lastname, email, password, confirmPassword }  = data;
+export async function signUpAction(data: SignUpType) {
+  const { firstname, lastname, email, password, confirmPassword } = data;
   const name = `${firstname} ${lastname}`;
 
   if (password !== confirmPassword) {
@@ -24,13 +24,13 @@ export async function signUpAction(data : SignUpType) {
   if (!result.user) {
     throw new Error("Failed to create user");
   }
-  
+
   await prisma.users.create({
     data: {
       id: result.user.id,
-      email : email,
-      firstname : firstname,
-      lastname : lastname,
+      email: email,
+      firstname: firstname,
+      lastname: lastname,
       created_at: result.user.createdAt,
       updated_at: result.user.updatedAt,
     },
