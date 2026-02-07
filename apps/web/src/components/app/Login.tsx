@@ -6,9 +6,9 @@ import { FieldGroup } from "@/components/ui/field"
 import {
   Field,
   FieldDescription,
-  FieldLabel,
 } from "@/components/ui/field";
 import { Signup } from './Signup';
+import { HandCoins, PiggyBank } from 'lucide-react';
 
 const Login = () => {
 
@@ -17,6 +17,8 @@ const Login = () => {
   return (
     <FieldGroup>
         <div className="flex flex-col items-center gap-1 text-center">
+            
+            <PiggyBank strokeWidth={1}className='w-24 h-24' />
           <h1 className="text-2xl font-bold">{switchLogin ? "Login to your account" : "Create an account"}</h1>
           <p className="text-muted-foreground text-sm text-balance">
             {switchLogin ? "Enter your email below to login to your account" : "Enter your details below to create an account"}
@@ -31,7 +33,7 @@ const Login = () => {
           </button>
         </FieldDescription>
       </Field>
-        </FieldGroup>
+    </FieldGroup>
   )
 }
 
