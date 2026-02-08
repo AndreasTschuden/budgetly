@@ -40,7 +40,7 @@ const ResetPasswordForm = () => {
       return;
     }
 
-    const token = await executeRecaptcha("signup");
+    const token = await executeRecaptcha("reset-password");
 
     if (!token) {
       setError("ReCAPTCHA konnte kein Token erzeugen");
@@ -101,9 +101,6 @@ const ResetPasswordForm = () => {
           <CircleCheck />
           Password reset successful. You can now log in with your new password.
         </div>
-        <Button>
-          <Link href="/auth/signin">Go to Login</Link>
-        </Button>
       </div>
     );
   }

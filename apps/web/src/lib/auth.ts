@@ -52,12 +52,37 @@ export const auth = betterAuth({
     sendOnSignUp: true,
     autoSignInAfterVerification: true,
   },
-  //   socialProviders: {
-  //     microsoft: {
-  //       clientId: process.env.MICROSOFT_CLIENT_ID!,
-  //       clientSecret: process.env.MICROSOFT_CLIENT_SECRET!,
-  //       tenantId: process.env.MICROSOFT_TENANT_ID,
-  //     }
-  //   },
+  socialProviders: {
+    google: {
+      clientId: process.env.GOOGLE_CLIENT_ID as string,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
+    },
+  },
+  databaseHooks: {
+    account: {
+      create: {
+        after: async (account) => {
+          if (account.providerId === "google") {
+            const user = await prisma.user.findUnique({
+              where: { id: account.userId },
+            });
+
+            if (user) {
+              await prisma.users.create({
+                data: {
+                  id: user.id,
+                  email: user.email,
+                  firstname: user.name?.split(" ")[0] || "",
+                  lastname: user.name?.split(" ")[1] || "",
+                  created_at: new Date(),
+                  updated_at: new Date(),
+                },
+              });
+            }
+          }
+        },
+      },
+    },
+  },
   plugins: [nextCookies()],
 });

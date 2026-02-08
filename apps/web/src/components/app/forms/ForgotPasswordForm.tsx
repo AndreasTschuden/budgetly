@@ -29,7 +29,7 @@ const ForgotPasswordForm = () => {
       return;
     }
 
-    const token = await executeRecaptcha("signup");
+    const token = await executeRecaptcha("forgot-password");
 
     if (!token) {
       setError("ReCAPTCHA konnte kein Token erzeugen");
