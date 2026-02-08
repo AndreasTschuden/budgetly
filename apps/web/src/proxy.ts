@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 
-const PUBLIC_ROUTES = ["/login"];
+const PUBLIC_ROUTES = ["/auth/*"];
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -16,7 +16,7 @@ export async function proxy(request: NextRequest) {
 
   if (!session) {
     const url = request.nextUrl.clone();
-    url.pathname = "/login";
+    url.pathname = "/auth/signin";
     return NextResponse.redirect(url);
   }
 
@@ -25,6 +25,6 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!api|_next|favicon.ico|login|forgot|reset-password).*)", // Protect all routes except for /api, /_next/static, /favicon.ico, /login
+    "/((?!api|_next|favicon.ico|auth).*)", // Protect all routes except for /api, /_next/static, /favicon.ico, /login
   ],
 };

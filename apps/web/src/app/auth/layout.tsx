@@ -1,7 +1,11 @@
-import Login from "@/components/app/Login";
+import "@/app/globals.css";
 import { GalleryVerticalEnd, PiggyBank } from "lucide-react";
 
-export default function LoginPage() {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <div className="grid min-h-svh lg:grid-cols-2">
       <div className="flex flex-col gap-4 p-6 md:p-10">
@@ -16,7 +20,7 @@ export default function LoginPage() {
         <div className="flex flex-1 items-center justify-center">
           <div className="w-full max-w-xs flex flex-col items-center justify-center">
             <PiggyBank strokeWidth={1} className="w-24 h-24" />
-            <Login />
+            {children}
           </div>
         </div>
       </div>

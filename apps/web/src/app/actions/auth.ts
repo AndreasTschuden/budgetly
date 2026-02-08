@@ -37,8 +37,7 @@ export async function signUpAction(data: SignUpType) {
       updated_at: result.user.updatedAt,
     },
   });
-
-  redirect("/");
+  redirect("/auth/verify-email");
 }
 
 export async function signInAction(data: SignInType) {
