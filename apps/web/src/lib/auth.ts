@@ -8,9 +8,7 @@ import { hashPassword, verifyPassword } from "./password";
 import { create } from "domain";
 import { Resend } from "resend";
 
-
 const connectionString = `${process.env.DATABASE_URL}`;
-
 
 const adapter = new PrismaPg({ connectionString });
 const prisma = new PrismaClient({ adapter });
@@ -32,15 +30,15 @@ export const auth = betterAuth({
   },
   emailVerification: {
     sendVerificationEmail: async ({ user, url }) => {
-      console.log("Sending verification email to", user.email); 
+      console.log("Sending verification email to", user.email);
       const result = await resend.emails.send({
-          from: "budgetlyDev@tschudea.de",
-          to: `${user.email}`,
-          subject: "Verify your email address",
-          text: `Click the link to verify your email: ${url}`,
-          html: `<p>Click the link to verify your email: <a href="${url}">${url}</a></p>`,
-        });
-        console.log(`Verification email sent to ${user.email}`, result);
+        from: "budgetlyDev@tschudea.de",
+        to: `${user.email}`,
+        subject: "Verify your email address",
+        text: `Click the link to verify your email: ${url}`,
+        html: `<p>Click the link to verify your email: <a href="${url}">${url}</a></p>`,
+      });
+      console.log(`Verification email sent to ${user.email}`, result);
     },
     sendOnSignUp: true,
   },

@@ -22,7 +22,6 @@ export async function signUpAction(data: SignUpType) {
     },
   });
 
-
   if (!result.user) {
     throw new Error("Failed to create user");
   }
@@ -38,7 +37,7 @@ export async function signUpAction(data: SignUpType) {
       updated_at: result.user.updatedAt,
     },
   });
-  
+
   redirect("/");
 }
 

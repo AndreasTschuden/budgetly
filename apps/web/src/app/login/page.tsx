@@ -15,8 +15,8 @@ export default function LoginPage() {
         </div>
         <div className="flex flex-1 items-center justify-center">
           <div className="w-full max-w-xs flex flex-col items-center justify-center">
-             <PiggyBank strokeWidth={1}className='w-24 h-24' />
-              <Login />
+            <PiggyBank strokeWidth={1} className="w-24 h-24" />
+            <Login />
           </div>
         </div>
       </div>
