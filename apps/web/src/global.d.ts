@@ -12,3 +12,12 @@ type SignInType = {
   email: string;
   password: string;
 };
+
+type ForgotPasswordType = {
+  email: string;
+};
+
+type ResetPasswordType = {
+  password: string;
+  confirmPassword: string;
+};

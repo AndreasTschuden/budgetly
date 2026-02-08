@@ -46,3 +46,27 @@ export const signinUser = z.object({
   email: z.string().email("Email is not valid"),
   password: z.string().min(1, "Password is required"),
 });
+
+export const forgotPassword = z.object({
+  email: z.string().min(1, "Email is required").email("Email is not valid"),
+});
+
+export const resetPassword = z
+  .object({
+    password: z
+      .string()
+      .regex(
+        passwd,
+        "Password must be: 12–128 Chars & must have ≥3 out of 4: upper-/lowercase, number, special chars & max 2 of the same chars in a row.",
+      ),
+    confirmPassword: z.string().min(1, "Please confirm your password"),
+  })
+  .superRefine((data, ctx) => {
+    if (data.password !== data.confirmPassword) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["confirmPassword"],
+        message: "Passwords don't match",
+      });
+    }
+  });

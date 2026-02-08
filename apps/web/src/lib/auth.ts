@@ -23,7 +23,7 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: true,
-    sendResetPassword: async ({ user, url, token }, request) => {
+    sendResetPassword: async ({ user, url }) => {
       const result = await resend.emails.send({
         from: process.env.RESEND_FROM_EMAIL!,
         to: `${user.email}`,

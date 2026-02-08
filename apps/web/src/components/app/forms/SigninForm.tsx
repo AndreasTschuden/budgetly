@@ -10,6 +10,7 @@ import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import Link from "next/link";
 
 export function Signin() {
   const { executeRecaptcha } = useGoogleReCaptcha();
@@ -92,9 +93,12 @@ export function Signin() {
       <Field>
         <div className="flex items-center justify-between">
           <FieldLabel htmlFor="password">Password</FieldLabel>
-          <a href="#" className="text-sm underline-offset-4 hover:underline">
+          <Link
+            href="/auth/forgot-password"
+            className="text-sm underline-offset-4 hover:underline"
+          >
             Forgot your password?
-          </a>
+          </Link>
         </div>
         <Input
           id="password"

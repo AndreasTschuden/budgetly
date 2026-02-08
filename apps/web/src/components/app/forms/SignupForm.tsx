@@ -8,10 +8,9 @@ import { signupUser } from "@/lib/zod";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { Field, FieldLabel, FieldDescription } from "@/components/ui/field";
+import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
-import { EmailVerifyCard } from "../EmailVerifyCard";
 
 export function Signup() {
   const { executeRecaptcha } = useGoogleReCaptcha();

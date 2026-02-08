@@ -41,12 +41,12 @@ const Login = () => {
 
       <Field>
         <FieldDescription className="text-center flex gap-1 justify-center">
-          Already have an account?
+          Don't have an account?
           <Link
             href="/auth/signup"
             className="underline underline-offset-4 onclick"
           >
-            Sign In
+            Sign Up
           </Link>
         </FieldDescription>
       </Field>
