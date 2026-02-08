@@ -1,5 +1,5 @@
 import Login from "@/components/app/Login";
-import { GalleryVerticalEnd } from "lucide-react";
+import { GalleryVerticalEnd, PiggyBank } from "lucide-react";
 
 export default function LoginPage() {
   return (
@@ -14,8 +14,9 @@ export default function LoginPage() {
           </a>
         </div>
         <div className="flex flex-1 items-center justify-center">
-          <div className="w-full max-w-xs">
-            <Login />
+          <div className="w-full max-w-xs flex flex-col items-center justify-center">
+             <PiggyBank strokeWidth={1}className='w-24 h-24' />
+              <Login />
           </div>
         </div>
       </div>

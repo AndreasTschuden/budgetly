@@ -178,3 +178,11 @@ model user_roles {
 
   @@id([users_id, roles_id])
 }
+
+model PasswordReset {
+  id        String   @id @default(cuid())
+  userId    String
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}

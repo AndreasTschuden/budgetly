@@ -6,21 +6,43 @@ import { PrismaClient } from "@/generated/prisma/client";
 import { nextCookies } from "better-auth/next-js";
 import { hashPassword, verifyPassword } from "./password";
 import { create } from "domain";
+import { Resend } from "resend";
+
+
 const connectionString = `${process.env.DATABASE_URL}`;
+
 
 const adapter = new PrismaPg({ connectionString });
 const prisma = new PrismaClient({ adapter });
+
+const resend = new Resend(process.env.RESEND_API_KEY!);
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
     provider: "postgresql", // or "mysql", "sqlite"
   }),
+
   emailAndPassword: {
     enabled: true,
+    requireEmailVerification: true,
     password: {
       hash: hashPassword,
       verify: verifyPassword,
     },
+  },
+  emailVerification: {
+    sendVerificationEmail: async ({ user, url }) => {
+      console.log("Sending verification email to", user.email); 
+      const result = await resend.emails.send({
+          from: "budgetlyDev@tschudea.de",
+          to: `${user.email}`,
+          subject: "Verify your email address",
+          text: `Click the link to verify your email: ${url}`,
+          html: `<p>Click the link to verify your email: <a href="${url}">${url}</a></p>`,
+        });
+        console.log(`Verification email sent to ${user.email}`, result);
+    },
+    sendOnSignUp: true,
   },
   //  events: {
   //   async onUserCreated({ user }) {

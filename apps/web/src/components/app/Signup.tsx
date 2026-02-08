@@ -12,7 +12,8 @@ import { Field, FieldLabel, FieldDescription } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 
-export function Signup() {
+export function Signup( {setSignUpSubmitted}: {setSignUpSubmitted: React.Dispatch<React.SetStateAction<boolean>>} ) {
+
   const { executeRecaptcha } = useGoogleReCaptcha();
 
   const [loading, setLoading] = useState(false);
@@ -72,6 +73,7 @@ export function Signup() {
       );
     } finally {
       setLoading(false);
+      setSignUpSubmitted(true);
     }
   };
 

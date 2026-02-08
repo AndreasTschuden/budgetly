@@ -13,6 +13,7 @@ export async function signUpAction(data: SignUpType) {
     throw new Error("Passwords do not match");
   }
 
+  // User über BetterAuth API erstellen
   const result = await auth.api.signUpEmail({
     body: {
       email,
@@ -21,21 +22,23 @@ export async function signUpAction(data: SignUpType) {
     },
   });
 
+
   if (!result.user) {
     throw new Error("Failed to create user");
   }
 
+  // Prisma User-Tabelle füllen (optional)
   await prisma.users.create({
     data: {
       id: result.user.id,
-      email: email,
-      firstname: firstname,
-      lastname: lastname,
+      email,
+      firstname,
+      lastname,
       created_at: result.user.createdAt,
       updated_at: result.user.updatedAt,
     },
   });
-
+  
   redirect("/");
 }
 

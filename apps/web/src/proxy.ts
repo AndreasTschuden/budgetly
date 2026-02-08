@@ -25,6 +25,6 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!api|_next|favicon.ico|login|test).*)", // Protect all routes except for /api, /_next/static, /favicon.ico, /login
+    "/((?!api|_next|favicon.ico|login|forgot|reset-password).*)", // Protect all routes except for /api, /_next/static, /favicon.ico, /login
   ],
 };

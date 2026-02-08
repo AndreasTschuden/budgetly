@@ -2,6 +2,11 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+.grecaptcha-badge {
+  right: 8px;
+  bottom: 8px;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
