@@ -1,4 +1,9 @@
-import "@/app/globals.css";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Reset Password",
+  description: "This page is used for reseting a users password",
+};
 
 export default function RootLayout({
   children,
@@ -7,3 +12,4 @@ export default function RootLayout({
 }>) {
   return <>{children}</>;
 }
+1;

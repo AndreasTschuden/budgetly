@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Field, FieldLabel } from "@/components/ui/field";
+import { Field, FieldLabel, FieldError } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { zodResolver } from "@hookform/resolvers/zod/dist/zod.js";
 import { useState } from "react";
@@ -10,6 +10,9 @@ import { forgotPassword } from "@/lib/zod";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { authClient } from "@/lib/auth-client";
 import { CircleCheck } from "lucide-react";
+import { z } from "zod";
+
+type ForgotPasswordType = z.infer<typeof forgotPassword>;
 
 const ForgotPasswordForm = () => {
   const { executeRecaptcha } = useGoogleReCaptcha();
@@ -18,7 +21,7 @@ const ForgotPasswordForm = () => {
   const [error, setError] = useState<string | null>(null);
   const [send, setSend] = useState(false);
 
-  const onSubmit = async (formData: any) => {
+  const onSubmit = async (formData: ForgotPasswordType) => {
     setLoading(true);
     setError(null);
 
@@ -79,16 +82,37 @@ const ForgotPasswordForm = () => {
 
   if (send) {
     return (
-      <div className="p-4 text-green-700 rounded text-center flex flex-col items-center gap-2">
-        <CircleCheck />
-        If an account with that email exists, a password reset link has been
-        sent.
+      <div
+        role="status"
+        aria-live="polite"
+        className="p-4 text-green-700 bg-green-50 dark:bg-green-950 dark:text-green-200 rounded text-center flex flex-col items-center gap-2"
+      >
+        <CircleCheck aria-hidden="true" />
+        <p>
+          If an account with that email exists, a password reset link has been
+          sent.
+        </p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="flex flex-col gap-4"
+      noValidate
+    >
+      {/* General Error */}
+      {error && (
+        <div
+          role="alert"
+          className="text-red-700 bg-red-50 dark:bg-red-950 dark:text-red-200 p-3 rounded-md text-sm"
+          id="form-error"
+        >
+          {error}
+        </div>
+      )}
+
       {/* Email */}
       <Field>
         <FieldLabel htmlFor="email">Email</FieldLabel>
@@ -96,26 +120,26 @@ const ForgotPasswordForm = () => {
           id="email"
           type="email"
           placeholder="your@email.com"
+          aria-invalid={!!errors.email}
+          aria-describedby={errors.email ? "email-error" : undefined}
           {...register("email")}
-          className={errors.email ? "border-red-500" : ""}
         />
         {errors.email && (
-          <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
+          <FieldError id="email-error">{errors.email.message}</FieldError>
         )}
       </Field>
-      {error && <p className="text-red-500 text-sm text-center">{error}</p>}
+
       {/* Submit Button */}
       <Field>
         <Button
           type="submit"
           disabled={loading}
           className="w-full bg-black text-white"
+          aria-busy={loading}
         >
-          {loading ? "Loading..." : "Send Reset Link"}
+          {loading ? "Sending..." : "Send Reset Link"}
         </Button>
       </Field>
-
-      {/* Sign up link */}
     </form>
   );
 };

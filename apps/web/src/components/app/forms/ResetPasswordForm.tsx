@@ -1,10 +1,10 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Field, FieldLabel } from "@/components/ui/field";
+import { Field, FieldLabel, FieldError } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { zodResolver } from "@hookform/resolvers/zod/dist/zod.js";
-import { use, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import Link from "next/link";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
@@ -12,6 +12,9 @@ import { authClient } from "@/lib/auth-client";
 import { resetPassword } from "@/lib/zod";
 import { CircleCheck } from "lucide-react";
 import { useSearchParams } from "next/navigation";
+import { z } from "zod";
+
+type ResetPasswordType = z.infer<typeof resetPassword>;
 
 const ResetPasswordForm = () => {
   const { executeRecaptcha } = useGoogleReCaptcha();
@@ -20,8 +23,18 @@ const ResetPasswordForm = () => {
 
   if (!ResetToken) {
     return (
-      <div className="p-4 text-red-700 rounded text-center">
-        Invalid or missing token. Please request a new password reset link.
+      <div
+        role="alert"
+        className="p-4 text-red-700 bg-red-50 dark:bg-red-950 dark:text-red-200 rounded text-center"
+      >
+        Invalid or missing token. Please{" "}
+        <Link
+          href="/auth/forgot-password"
+          className="underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 rounded px-1"
+        >
+          request a new password reset link
+        </Link>
+        .
       </div>
     );
   }
@@ -30,7 +43,7 @@ const ResetPasswordForm = () => {
   const [error, setError] = useState<string | null>(null);
   const [send, setSend] = useState(false);
 
-  const onSubmit = async (formData: any) => {
+  const onSubmit = async (formData: ResetPasswordType) => {
     setLoading(true);
     setError(null);
 
@@ -96,17 +109,43 @@ const ResetPasswordForm = () => {
 
   if (send) {
     return (
-      <div>
-        <div className="p-4 text-green-700 rounded text-center flex flex-col items-center gap-2">
-          <CircleCheck />
-          Password reset successful. You can now log in with your new password.
-        </div>
+      <div
+        role="status"
+        aria-live="polite"
+        className="p-4 text-green-700 bg-green-50 dark:bg-green-950 dark:text-green-200 rounded text-center flex flex-col items-center gap-2"
+      >
+        <CircleCheck aria-hidden="true" />
+        <p>
+          Password reset successful. You can now{" "}
+          <Link
+            href="/auth/signin"
+            className="underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 rounded px-1"
+          >
+            log in with your new password
+          </Link>
+          .
+        </p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="flex flex-col gap-4"
+      noValidate
+    >
+      {/* General Error */}
+      {error && (
+        <div
+          role="alert"
+          className="text-red-700 bg-red-50 dark:bg-red-950 dark:text-red-200 p-3 rounded-md text-sm"
+          id="form-error"
+        >
+          {error}
+        </div>
+      )}
+
       <Field>
         <FieldLabel htmlFor="password">Password</FieldLabel>
         <Input
@@ -114,11 +153,12 @@ const ResetPasswordForm = () => {
           type="password"
           placeholder="••••••••"
           autoComplete="new-password"
+          aria-invalid={!!errors.password}
+          aria-describedby={errors.password ? "password-error" : undefined}
           {...register("password")}
-          className={errors.password ? "border-red-500" : ""}
         />
         {errors.password && (
-          <p className="text-red-500 text-sm mt-1">{errors.password.message}</p>
+          <FieldError id="password-error">{errors.password.message}</FieldError>
         )}
       </Field>
 
@@ -130,17 +170,18 @@ const ResetPasswordForm = () => {
           type="password"
           placeholder="••••••••"
           autoComplete="new-password"
+          aria-invalid={!!errors.confirmPassword}
+          aria-describedby={
+            errors.confirmPassword ? "confirmPassword-error" : undefined
+          }
           {...register("confirmPassword")}
-          className={errors.confirmPassword ? "border-red-400" : ""}
         />
         {errors.confirmPassword && (
-          <p className="text-red-500 text-sm mt-1">
+          <FieldError id="confirmPassword-error">
             {errors.confirmPassword.message}
-          </p>
+          </FieldError>
         )}
       </Field>
-
-      {error && <p className="text-red-500 text-sm text-center">{error}</p>}
 
       {/* Submit Button */}
       <Field>
@@ -148,12 +189,11 @@ const ResetPasswordForm = () => {
           type="submit"
           disabled={loading}
           className="w-full bg-black text-white"
+          aria-busy={loading}
         >
-          {loading ? "Loading..." : "Reset Password"}
+          {loading ? "Resetting..." : "Reset Password"}
         </Button>
       </Field>
-
-      {/* Sign up link */}
     </form>
   );
 };

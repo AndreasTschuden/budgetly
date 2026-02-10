@@ -8,7 +8,7 @@ import { SignInFormData } from "@/lib/zod";
 import { useState } from "react";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { Button } from "@/components/ui/button";
-import { Field, FieldLabel } from "@/components/ui/field";
+import { Field, FieldLabel, FieldError } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import Link from "next/link";
 
@@ -73,7 +73,22 @@ export function Signin() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="flex flex-col gap-4"
+      noValidate
+    >
+      {/* General Error */}
+      {error && (
+        <div
+          role="alert"
+          className="text-red-700 bg-red-50 dark:bg-red-950 dark:text-red-200 p-3 rounded-md text-sm"
+          id="form-error"
+        >
+          {error}
+        </div>
+      )}
+
       {/* Email */}
       <Field>
         <FieldLabel htmlFor="email">Email</FieldLabel>
@@ -81,11 +96,12 @@ export function Signin() {
           id="email"
           type="email"
           placeholder="your@email.com"
+          aria-invalid={!!errors.email}
+          aria-describedby={errors.email ? "email-error" : undefined}
           {...register("email")}
-          className={errors.email ? "border-red-500" : ""}
         />
         {errors.email && (
-          <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
+          <FieldError id="email-error">{errors.email.message}</FieldError>
         )}
       </Field>
 
@@ -95,7 +111,7 @@ export function Signin() {
           <FieldLabel htmlFor="password">Password</FieldLabel>
           <Link
             href="/auth/forgot-password"
-            className="text-sm underline-offset-4 hover:underline"
+            className="text-sm underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 rounded px-1"
           >
             Forgot your password?
           </Link>
@@ -104,16 +120,14 @@ export function Signin() {
           id="password"
           type="password"
           placeholder="••••••••"
+          aria-invalid={!!errors.password}
+          aria-describedby={errors.password ? "password-error" : undefined}
           {...register("password")}
-          className={errors.password ? "border-red-500" : ""}
         />
         {errors.password && (
-          <p className="text-red-500 text-sm mt-1">{errors.password.message}</p>
+          <FieldError id="password-error">{errors.password.message}</FieldError>
         )}
       </Field>
-
-      {/* General Error */}
-      {error && <p className="text-red-500 text-sm text-center">{error}</p>}
 
       {/* Submit Button */}
       <Field>
@@ -121,12 +135,11 @@ export function Signin() {
           type="submit"
           disabled={loading}
           className="w-full bg-black text-white"
+          aria-busy={loading}
         >
-          {loading ? "Loading..." : "Log In"}
+          {loading ? "Logging in..." : "Log In"}
         </Button>
       </Field>
-
-      {/* Sign up link */}
     </form>
   );
 }

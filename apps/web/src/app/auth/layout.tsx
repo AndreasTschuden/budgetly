@@ -1,4 +1,3 @@
-import "@/app/globals.css";
 import { GalleryVerticalEnd, PiggyBank } from "lucide-react";
 
 export default function RootLayout({

@@ -8,7 +8,7 @@ import { signupUser } from "@/lib/zod";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { Field, FieldLabel } from "@/components/ui/field";
+import { Field, FieldLabel, FieldError } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 
@@ -76,7 +76,22 @@ export function Signup() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="flex flex-col gap-4"
+      noValidate
+    >
+      {/* General Error */}
+      {error && (
+        <div
+          role="alert"
+          className="text-red-700 bg-red-50 dark:bg-red-950 dark:text-red-200 p-3 rounded-md text-sm"
+          id="form-error"
+        >
+          {error}
+        </div>
+      )}
+
       {/* First + Last Name */}
       <div className="grid grid-cols-2 gap-3">
         <Field>
@@ -84,13 +99,14 @@ export function Signup() {
           <Input
             id="firstname"
             placeholder="First Name"
+            aria-invalid={!!errors.firstname}
+            aria-describedby={errors.firstname ? "firstname-error" : undefined}
             {...register("firstname")}
-            className={errors.firstname ? "border-red-500" : ""}
           />
           {errors.firstname && (
-            <p className="text-red-500 text-sm mt-1">
+            <FieldError id="firstname-error">
               {errors.firstname.message}
-            </p>
+            </FieldError>
           )}
         </Field>
 
@@ -99,13 +115,14 @@ export function Signup() {
           <Input
             id="lastname"
             placeholder="Last Name"
+            aria-invalid={!!errors.lastname}
+            aria-describedby={errors.lastname ? "lastname-error" : undefined}
             {...register("lastname")}
-            className={errors.lastname ? "border-red-500" : ""}
           />
           {errors.lastname && (
-            <p className="text-red-500 text-sm mt-1">
+            <FieldError id="lastname-error">
               {errors.lastname.message}
-            </p>
+            </FieldError>
           )}
         </Field>
       </div>
@@ -118,11 +135,12 @@ export function Signup() {
           type="email"
           placeholder="your@email.com"
           autoComplete="email"
+          aria-invalid={!!errors.email}
+          aria-describedby={errors.email ? "email-error" : undefined}
           {...register("email")}
-          className={errors.email ? "border-red-500" : ""}
         />
         {errors.email && (
-          <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
+          <FieldError id="email-error">{errors.email.message}</FieldError>
         )}
       </Field>
 
@@ -134,11 +152,12 @@ export function Signup() {
           type="password"
           placeholder="••••••••"
           autoComplete="new-password"
+          aria-invalid={!!errors.password}
+          aria-describedby={errors.password ? "password-error" : undefined}
           {...register("password")}
-          className={errors.password ? "border-red-500" : ""}
         />
         {errors.password && (
-          <p className="text-red-500 text-sm mt-1">{errors.password.message}</p>
+          <FieldError id="password-error">{errors.password.message}</FieldError>
         )}
       </Field>
 
@@ -150,18 +169,18 @@ export function Signup() {
           type="password"
           placeholder="••••••••"
           autoComplete="new-password"
+          aria-invalid={!!errors.confirmPassword}
+          aria-describedby={
+            errors.confirmPassword ? "confirmPassword-error" : undefined
+          }
           {...register("confirmPassword")}
-          className={errors.confirmPassword ? "border-red-400" : ""}
         />
         {errors.confirmPassword && (
-          <p className="text-red-500 text-sm mt-1">
+          <FieldError id="confirmPassword-error">
             {errors.confirmPassword.message}
-          </p>
+          </FieldError>
         )}
       </Field>
-
-      {/* General Error */}
-      {error && <p className="text-red-500 text-sm text-center">{error}</p>}
 
       {/* Submit Button */}
       <Field>
@@ -169,8 +188,9 @@ export function Signup() {
           type="submit"
           disabled={loading}
           className="w-full bg-black text-white"
+          aria-busy={loading}
         >
-          {loading ? "Loading..." : "Sign Up"}
+          {loading ? "Creating account..." : "Sign Up"}
         </Button>
       </Field>
     </form>

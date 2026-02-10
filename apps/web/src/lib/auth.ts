@@ -5,8 +5,8 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@/generated/prisma/client";
 import { nextCookies } from "better-auth/next-js";
 import { hashPassword, verifyPassword } from "./password";
-import EmailVerify from "@/components/app/EmailVerify"
-import EmailPasswordReset from "@/components/app/EmailPasswordReset"
+import EmailVerify from "@/components/app/EmailVerify";
+import EmailPasswordReset from "@/components/app/EmailPasswordReset";
 import { Resend } from "resend";
 
 const connectionString = `${process.env.DATABASE_URL}`;
@@ -29,7 +29,7 @@ export const auth = betterAuth({
         from: process.env.RESEND_FROM_EMAIL!,
         to: `${user.email}`,
         subject: "Reset your Password",
-        react: EmailPasswordReset({url, name : user.name})
+        react: EmailPasswordReset({ url, name: user.name }),
       });
     },
     password: {
@@ -44,7 +44,7 @@ export const auth = betterAuth({
         from: process.env.RESEND_FROM_EMAIL!,
         to: `${user.email}`,
         subject: "Verify your email address",
-        react: EmailVerify({url, name : user.name})
+        react: EmailVerify({ url, name: user.name }),
       });
       console.log(`Verification email sent to ${user.email}`, result);
     },

@@ -9,10 +9,9 @@ import {
   Section,
   Text,
   Tailwind,
-} from '@react-email/components';
+} from "@react-email/components";
 
-const PasswordReset = ({url , name} : { url: string , name: string}) => {
-
+const PasswordReset = ({ url, name }: { url: string; name: string }) => {
   return (
     <Html lang="de" dir="ltr">
       <Tailwind>
@@ -24,15 +23,17 @@ const PasswordReset = ({url , name} : { url: string , name: string}) => {
               <Heading className="text-black text-[24px] font-bold mb-[32px] text-center">
                 Passwort zurücksetzen
               </Heading>
-              
+
               <Text className="text-gray-800 text-[16px] leading-[24px] mb-[24px]">
                 Hallo {name},
               </Text>
-              
+
               <Text className="text-gray-800 text-[16px] leading-[24px] mb-[24px]">
-                Sie haben eine Anfrage zum Zurücksetzen Ihres Passworts gestellt. Klicken Sie auf den Button unten, um ein neues Passwort zu erstellen.
+                Sie haben eine Anfrage zum Zurücksetzen Ihres Passworts
+                gestellt. Klicken Sie auf den Button unten, um ein neues
+                Passwort zu erstellen.
               </Text>
-              
+
               <Section className="text-center mb-[32px]">
                 <Button
                   href={url}
@@ -41,24 +42,27 @@ const PasswordReset = ({url , name} : { url: string , name: string}) => {
                   Neues Passwort erstellen
                 </Button>
               </Section>
-              
+
               <Text className="text-gray-600 text-[14px] leading-[20px] mb-[16px]">
-                Falls der Button nicht funktioniert, können Sie auch diesen Link in Ihren Browser kopieren:
+                Falls der Button nicht funktioniert, können Sie auch diesen Link
+                in Ihren Browser kopieren:
               </Text>
-              
+
               <Text className="text-gray-500 text-[14px] leading-[20px] mb-[32px] break-all">
                 {url}
               </Text>
-              
+
               <Text className="text-gray-600 text-[14px] leading-[20px] mb-[16px]">
-                Dieser Link ist 1 Stunde gültig. Aus Sicherheitsgründen können Sie diesen Link nur einmal verwenden.
+                Dieser Link ist 1 Stunde gültig. Aus Sicherheitsgründen können
+                Sie diesen Link nur einmal verwenden.
               </Text>
-              
+
               <Text className="text-gray-600 text-[14px] leading-[20px] mb-[32px]">
-                Falls Sie diese Anfrage nicht gestellt haben, ignorieren Sie diese Email. Ihr Passwort bleibt dann unverändert.
+                Falls Sie diese Anfrage nicht gestellt haben, ignorieren Sie
+                diese Email. Ihr Passwort bleibt dann unverändert.
               </Text>
             </Section>
-            
+
             <Section className="border-t border-gray-200 pt-[24px]">
               <Text className="text-gray-500 text-[12px] leading-[16px] text-center m-0">
                 © 2026 Ihr Unternehmen. Alle Rechte vorbehalten.
