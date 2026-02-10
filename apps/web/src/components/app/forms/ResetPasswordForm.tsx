@@ -40,7 +40,7 @@ const ResetPasswordForm = () => {
       return;
     }
 
-    const token = await executeRecaptcha("reset-password");
+    const token = await executeRecaptcha("resetPassword");
 
     if (!token) {
       setError("ReCAPTCHA konnte kein Token erzeugen");

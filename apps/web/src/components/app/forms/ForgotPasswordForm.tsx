@@ -9,7 +9,6 @@ import { useForm } from "react-hook-form";
 import { forgotPassword } from "@/lib/zod";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { authClient } from "@/lib/auth-client";
-import { auth } from "@/lib/auth";
 import { CircleCheck } from "lucide-react";
 
 const ForgotPasswordForm = () => {
@@ -29,7 +28,7 @@ const ForgotPasswordForm = () => {
       return;
     }
 
-    const token = await executeRecaptcha("forgot-password");
+    const token = await executeRecaptcha("forgotPassword");
 
     if (!token) {
       setError("ReCAPTCHA konnte kein Token erzeugen");

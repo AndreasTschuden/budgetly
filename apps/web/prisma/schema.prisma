@@ -7,42 +7,32 @@ datasource db {
   provider = "postgresql"
 }
 
-////////////////////////
-// BETTER AUTH MODELLE
-////////////////////////
-
 model User {
   id            String    @id
   name          String
-  email         String
+  email         String    @unique
   emailVerified Boolean   @default(false)
   image         String?
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
-
-  sessions      Session[]
   accounts      Account[]
+  sessions      Session[]
 
-  // OPTIONAL 1:1 → users
-  users         users?
 
-  @@unique([email])
   @@map("user")
 }
 
 model Session {
   id        String   @id
   expiresAt DateTime
-  token     String
+  token     String   @unique
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   ipAddress String?
   userAgent String?
   userId    String
-
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@unique([token])
   @@index([userId])
   @@map("session")
 }
@@ -61,7 +51,6 @@ model Account {
   password              String?
   createdAt             DateTime  @default(now())
   updatedAt             DateTime  @updatedAt
-
   user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
@@ -80,22 +69,13 @@ model Verification {
   @@map("verification")
 }
 
-////////////////////////
-// APP MODELLE
-////////////////////////
-
 model users {
-  // PK = FK → User.id (STRING!)
-  id         String   @id
-  email      String
-  firstname  String
-  lastname   String?
-  created_at DateTime
-  updated_at DateTime
-
-  // Pflicht-Relation zu User
-  user       User     @relation(fields: [id], references: [id], onDelete: Cascade)
-
+  id           String         @id
+  email        String
+  firstname    String
+  lastname     String?
+  created_at   DateTime
+  updated_at   DateTime
   audit_logs   audit_logs[]
   saving_goals saving_goals[]
   transactions transactions[]
@@ -111,78 +91,61 @@ model audit_logs {
   ip_address Int?
   created_at DateTime
   updated_at DateTime
-
-  users users @relation(fields: [users_id], references: [id], onDelete: Cascade)
+  users      users    @relation(fields: [users_id], references: [id], onDelete: Cascade)
 }
 
 model categories {
-  id         Int
-  name       String
-  type       String
-  created_at DateTime
-
+  id           Int            @id
+  name         String
+  type         String
+  created_at   DateTime
   transactions transactions[]
-
-  @@id([id])
 }
 
 model roles {
-  id          String   @id
+  id          String       @id
   name        String
   description String?
   created_at  DateTime
-
-  user_roles user_roles[]
+  user_roles  user_roles[]
 }
 
 model saving_goals {
-  id             String
+  id             String    @id
   name           String
   users_id       String
   description    String?
-  target_amount  Decimal  @db.Decimal(1000, 2)
-  current_amount Decimal  @db.Decimal(1000, 2)
+  target_amount  Decimal   @db.Decimal(1000, 2)
+  current_amount Decimal   @db.Decimal(1000, 2)
   completed_at   DateTime?
   created_at     DateTime
   updated_at     DateTime
-
-  users users @relation(fields: [users_id], references: [id], onDelete: Cascade)
-
-  @@id([id])
+  users          users     @relation(fields: [users_id], references: [id], onDelete: Cascade)
 }
 
 model transactions {
-  id               String
+  id               String     @id
   users_id         String
   categories_id    Int
-  amount           Decimal  @db.Decimal(1000, 2)
+  amount           Decimal    @db.Decimal(1000, 2)
   transaction_type String
   description      String?
   transaction_date DateTime
   created_at       DateTime
   updated_at       DateTime
-
-  users      users      @relation(fields: [users_id], references: [id], onDelete: Cascade)
-  categories categories @relation(fields: [categories_id], references: [id])
-
-  @@id([id])
+  categories       categories @relation(fields: [categories_id], references: [id])
+  users            users      @relation(fields: [users_id], references: [id], onDelete: Cascade)
 }
 
 model user_roles {
   users_id   String
   roles_id   String
   created_at DateTime
-
-  users users @relation(fields: [users_id], references: [id], onDelete: Cascade)
-  roles roles @relation(fields: [roles_id], references: [id], onDelete: Cascade)
+  roles      roles    @relation(fields: [roles_id], references: [id], onDelete: Cascade)
+  users      users    @relation(fields: [users_id], references: [id], onDelete: Cascade)
 
   @@id([users_id, roles_id])
 }
 
-model PasswordReset {
-  id        String   @id @default(cuid())
-  userId    String
-  tokenHash String   @unique
-  expiresAt DateTime
-  createdAt DateTime @default(now())
-}
+
+

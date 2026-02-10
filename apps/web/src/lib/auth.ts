@@ -39,7 +39,7 @@ export const auth = betterAuth({
   },
   emailVerification: {
     sendVerificationEmail: async ({ user, url }) => {
-      // console.log("Sending verification email to", user.email);
+      console.log("Sending verification email to", user.email);
       const result = await resend.emails.send({
         from: process.env.RESEND_FROM_EMAIL!,
         to: `${user.email}`,
@@ -47,7 +47,7 @@ export const auth = betterAuth({
         text: `Click the link to verify your email: ${url}`,
         html: `<p>Click the link to verify your email: <a href="${url}">${url}</a></p>`,
       });
-      // console.log(`Verification email sent to ${user.email}`, result);
+      console.log(`Verification email sent to ${user.email}`, result);
     },
     sendOnSignUp: true,
     autoSignInAfterVerification: true,
