@@ -5,15 +5,16 @@ import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
-export async function signUpAction(data : { firstname: string, lastname: string, email: string, password: string, confirmPassword: string }) {
-  const { firstname, lastname, email, password, confirmPassword }  = data;
+export async function signUpAction(data: SignUpType) {
+  const { firstname, lastname, email, password, confirmPassword } = data;
   const name = `${firstname} ${lastname}`;
 
   if (password !== confirmPassword) {
     throw new Error("Passwords do not match");
   }
 
-  await auth.api.signUpEmail({
+  // User über BetterAuth API erstellen
+  const result = await auth.api.signUpEmail({
     body: {
       email,
       password,
@@ -21,29 +22,25 @@ export async function signUpAction(data : { firstname: string, lastname: string,
     },
   });
 
-  const session = await auth.api.getSession({
-    headers: await headers(), 
-  });
-
-  if (!session) {
-    throw new Error("No session found after sign-up");
+  if (!result.user) {
+    throw new Error("Failed to create user");
   }
-  
+
+  // Prisma User-Tabelle füllen (optional)
   await prisma.users.create({
     data: {
-      id: session.user.id,
+      id: result.user.id,
       email,
       firstname,
       lastname,
-      created_at: new Date(),
-      updated_at: new Date(),
+      created_at: result.user.createdAt,
+      updated_at: result.user.updatedAt,
     },
   });
-
-  redirect("/");
+  redirect("/auth/signup/verify-email-notification");
 }
 
-export async function signInAction(data: { email: string; password: string }) {
+export async function signInAction(data: SignInType) {
   const { email, password } = data;
 
   try {
@@ -54,8 +51,6 @@ export async function signInAction(data: { email: string; password: string }) {
       },
     });
   } catch (err: unknown) {
-    console.error("Sign-in error:", err);
-    // If it's a known auth error → redirect to error page
     const maybeAuthError = err as { code?: string } | undefined;
     if (maybeAuthError?.code === "INVALID_CREDENTIALS") {
       redirect("/error?message=Invalid email or password");

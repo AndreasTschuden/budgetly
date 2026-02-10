@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import "@/app/globals.css";
-
 
 export const metadata: Metadata = {
-  title: "Login - TradePortal",
-  description: "Login to your TradePortal account",
+  title: "Forgot Password?",
+  description: "This page is used for requesting a password reset",
 };
 
 export default function RootLayout({
@@ -12,7 +10,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (
-    <>{children}</>
-  );
+  return <>{children}</>;
 }
+1;
