@@ -1,23 +1,35 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 
-const PUBLIC_ROUTES = ["/login"];
+const PUBLIC_ROUTES = [
+  "/auth/signin",
+  "/auth/signup",
+  "/auth/forgot-password",
+  "/auth/signup/verify-email",
+  "/auth/reset-password",
+];
 
 export async function proxy(request: NextRequest) {
-
   const { pathname } = request.nextUrl;
+  console.log("Middleware hit for path:", pathname);
+
+  if (pathname === "/auth") {
+    const url = request.nextUrl.clone();
+    url.pathname = "/auth/signin";
+    return NextResponse.redirect(url);
+  }
 
   if (PUBLIC_ROUTES.includes(pathname)) {
     return NextResponse.next();
   }
 
   const session = await auth.api.getSession({
-    headers: request.headers, 
+    headers: request.headers,
   });
 
   if (!session) {
     const url = request.nextUrl.clone();
-    url.pathname = "/login";
+    url.pathname = "/auth/signin";
     return NextResponse.redirect(url);
   }
 
@@ -26,6 +38,6 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!api|_next|favicon.ico|login).*)", // Protect all routes except for /api, /_next/static, /favicon.ico, /login
+    "/((?!api|_next|favicon.ico|auth/signin|auth/signup|auth/forgot-password|auth/signup/verify-email|auth/reset-password).*)", // Protect all routes except for /api, /_next/static, /favicon.ico, /login
   ],
 };
