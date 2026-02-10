@@ -5,8 +5,8 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@/generated/prisma/client";
 import { nextCookies } from "better-auth/next-js";
 import { hashPassword, verifyPassword } from "./password";
-import EmailVerify from "@/components/app/EmailVerify";
-import EmailPasswordReset from "@/components/app/EmailPasswordReset";
+import EmailVerify from "@/components/app/emails/EmailVerify";
+import EmailPasswordReset from "@/components/app/emails/EmailPasswordReset";
 import { Resend } from "resend";
 
 const connectionString = `${process.env.DATABASE_URL}`;

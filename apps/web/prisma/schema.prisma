@@ -18,6 +18,8 @@ model User {
   accounts      Account[]
   sessions      Session[]
 
+  users         users?
+
 
   @@map("user")
 }
@@ -80,6 +82,7 @@ model users {
   saving_goals saving_goals[]
   transactions transactions[]
   user_roles   user_roles[]
+  user      User    @relation(fields: [id], references: [id], onDelete: Cascade)
 }
 
 model audit_logs {

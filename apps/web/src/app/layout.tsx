@@ -13,9 +13,8 @@ const inter = Inter({
 // font-bold = inter bold
 
 export const metadata = {
-  title: "TradePortal",
-  description: "A secure trading portal for managing your account",
-  viewport: "width=device-width, initial-scale=1",
+  title: "Budgetly",
+  description: "A nice app for managing your budget",
 };
 
 export default function RootLayout({
