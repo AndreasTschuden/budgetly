@@ -7,7 +7,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:up": "docker compose -f src/db/docker-compose.yml up -d",
+    "db:down": "docker compose -f src/db/docker-compose.yml down"
   },
   "dependencies": {
     "@better-auth/core": "^1.4.17",
