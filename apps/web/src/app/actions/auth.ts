@@ -37,6 +37,7 @@ export async function signUpAction(data: SignUpType) {
       updated_at: result.user.updatedAt,
     },
   });
+  
   redirect("/auth/signup/verify-email-notification");
 }
 

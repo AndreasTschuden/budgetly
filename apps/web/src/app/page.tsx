@@ -3,43 +3,68 @@ import Link from "next/link";
 import { auth } from "@/lib/auth";
 import { signOutAction } from "./actions/auth";
 
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { prisma } from "@/lib/prisma";
+
 export default async function Home() {
   const session = await auth.api.getSession({
     headers: await headers(),
   });
+
+  let user = await prisma.users.findFirst({
+    where: {
+      id : session?.user.id
+    }
+  })
+
   if (!session) {
     return (
-      <div className="flex flex-col items-center justify-center h-screen gap-4">
-        <h1 className="text-4xl font-bold">TradePortal</h1>
-        <div className="flex gap-4 mt-8">
-          <Link
-            href="/login"
-            className="flex w-full items-center justify-center rounded-md border border-gray-300 bg-white p-5 text-lg font-medium text-gray-900 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
-          >
-            Sign In
-          </Link>
-        </div>
+      <div className="flex min-h-screen items-center justify-center bg-muted/40 p-6">
+        <Card className="w-full max-w-md shadow-lg">
+          <CardHeader>
+            <CardTitle className="text-3xl text-center">
+              TradePortal
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-4">
+            <Link href="/login">
+              <Button className="w-full" size="lg">
+                Sign In
+              </Button>
+            </Link>
+          </CardContent>
+        </Card>
       </div>
     );
   }
+
   return (
-    <div className="flex flex-col items-center justify-center h-screen gap-4">
-      <nav>
-        <Link href="/people">People</Link>
-      </nav>
-      <h1 className="text-4xl font-bold">gamgam</h1>
-      <div className="mt-8 text-center">
-        <p className="text-lg mb-4">User ID: {session.user.id}</p>
-        <form action={signOutAction}>
-          <button
-            type="submit"
-            className="inline-flex items-center justify-center rounded-md bg-blue-600 px-5 py-2.5 text-lg font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
-          >
-            Logout
-          </button>
-        </form>
-      </div>
-      <div className="mt-6 w-full flex justify-center px-4"></div>
+    <div className="flex min-h-screen items-center justify-center bg-muted/40 p-6">
+      <Card className="w-full max-w-lg shadow-lg">
+        <CardHeader className="flex items-baseline-last">
+          <CardTitle className="text-2xl">
+            Welcome 
+
+          </CardTitle>
+           <p>{user?.firstname} {user?.lastname}</p>
+        </CardHeader>
+
+        <CardContent className="flex flex-col gap-6">
+          <div className="text-sm text-muted-foreground">
+            User ID: <span className="font-mono">{session.user.id}</span>
+          </div>
+          <div className="text-sm text-muted-foreground">
+            User email: <span className="font-mono">{user?.email}</span>
+          </div>
+
+          <form action={signOutAction}>
+            <Button type="submit" variant="destructive" className="w-full">
+              Logout
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
     </div>
   );
 }
