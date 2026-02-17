@@ -12,7 +12,6 @@ export default async function Home() {
       <div className="flex flex-col items-center justify-center h-screen gap-4">
         <h1 className="text-4xl font-bold">TradePortal</h1>
         <div className="flex gap-4 mt-8">
-         
           <Link
             href="/login"
             className="flex w-full items-center justify-center rounded-md border border-gray-300 bg-white p-5 text-lg font-medium text-gray-900 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -20,15 +19,14 @@ export default async function Home() {
             Sign In
           </Link>
         </div>
-        
       </div>
     );
   }
   return (
     <div className="flex flex-col items-center justify-center h-screen gap-4">
-              <nav>
-               <Link href="/people">People</Link>
-        </nav>
+      <nav>
+        <Link href="/people">People</Link>
+      </nav>
       <h1 className="text-4xl font-bold">gamgam</h1>
       <div className="mt-8 text-center">
         <p className="text-lg mb-4">User ID: {session.user.id}</p>
@@ -40,11 +38,8 @@ export default async function Home() {
             Logout
           </button>
         </form>
-   
       </div>
-      <div className="mt-6 w-full flex justify-center px-4">
-   
-      </div>
+      <div className="mt-6 w-full flex justify-center px-4"></div>
     </div>
   );
 }
