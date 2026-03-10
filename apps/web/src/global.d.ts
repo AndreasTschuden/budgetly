@@ -21,3 +21,18 @@ type ResetPasswordType = {
   password: string;
   confirmPassword: string;
 };
+
+type CategoriesFetchType = {
+  incomeCategories : string[],
+  expenseCategories : string[]
+}
+
+type CreateTransactionDataType = {
+  amount : number,
+  category : string,
+  date : date,
+  description : string,
+  type : string
+}
+
+
