@@ -2,6 +2,7 @@ import * as z from "zod"; //pnpm install zod
 
 export type SignInFormData = z.infer<typeof signinUser>;
 export type SignUpFormData = z.infer<typeof signupUser>;
+export type TransactionFormValues = z.infer<typeof transactionSchema>;
 
 const forbidden =
   /^(?!.*(?:Fuck|Motherfucker|Cunt|Gash|Japs eye|Punani|Pussy hole|Cocksucker|Cum|Nonce|Prickteaser|Raped|Slut|Ching Chong|Chinky|Coon|Darky|Gippo|Golliwog|Golly|Half-caste|Jungle Bunny|Kike|Negro|Nigga|Nigger|Nig-nog|Paki|Pikey|Raghead|Sambo|Spade|Spic|Uncle Tom|Wog|Yid|Batty Boy|Butt Bandit|Chick with a Dick|Dyke|Faggot|Fudge Packer|Gender Bender|He-She|Muff Diver|Rugmuncher|Shemale|Shirt Lifter|Tranny|Kike|Yid|Cripple|Mong|Retard|Schizo|Spastic|Window Licker|Behnchod|Chooray|Chamaar|Habshi|habshan|Machod)).*/i;
@@ -69,4 +70,15 @@ export const resetPassword = z
         message: "Passwords don't match",
       });
     }
-  });
+  })
+
+
+export const transactionSchema = z.object({
+  type: z.enum(["income", "expense"]),
+  amount: z
+    .number("Betrag muss eine Zahl sein")
+    .positive("Betrag muss größer als 0 sein"),
+  category: z.string().min(1, "Kategorie ist erforderlich"),
+  date: z.string().min(1, "Datum ist erforderlich"),
+  description: z.string().optional(),
+});
