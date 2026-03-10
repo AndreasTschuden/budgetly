@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Forgot Password?",
-  description: "This page is used for requesting a password reset",
+  title: "Forgot Password — Budgetly",
+  description: "Request a password reset for your account",
 };
 
 export default function RootLayout({

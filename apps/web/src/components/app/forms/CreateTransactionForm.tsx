@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import * as z from "zod";
 import { useState } from "react";
 import { transactionSchema } from "@/lib/zod";
-import { createTransaction } from "@/app/actions/create-transaction"
+import { createTransaction } from "@/actions/create-transaction"
 import { zodResolver } from "@hookform/resolvers/zod";
 import { TransactionFormValues } from "@/lib/zod"
 import { BanknoteArrowUp, BanknoteArrowDown } from "lucide-react";

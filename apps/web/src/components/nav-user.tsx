@@ -1,4 +1,5 @@
 "use client"
+import { signOutAction } from "@/actions/auth"
 
 import {
   BadgeCheck,
@@ -30,6 +31,8 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar"
 
+import Link from "next/link"
+
 export function NavUser({
   user,
 }: {
@@ -52,7 +55,7 @@ export function NavUser({
             >
               <Avatar className="h-8 w-8 rounded-lg">
                 <AvatarImage src={user.avatar} alt={user.name} />
-                <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+                <AvatarFallback className="rounded-lg">QI</AvatarFallback>
               </Avatar>
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-medium">{user.name}</span>
@@ -71,7 +74,7 @@ export function NavUser({
               <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                 <Avatar className="h-8 w-8 rounded-lg">
                   <AvatarImage src={user.avatar} alt={user.name} />
-                  <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+                  <AvatarFallback className="rounded-lg">QI</AvatarFallback>
                 </Avatar>
                 <div className="grid flex-1 text-left text-sm leading-tight">
                   <span className="truncate font-medium">{user.name}</span>
@@ -81,30 +84,32 @@ export function NavUser({
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DropdownMenuItem>
-                <Sparkles />
-                Upgrade to Pro
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
+                   <Link href="/dashboard/account">
               <DropdownMenuItem>
                 <BadgeCheck />
+           
                 Account
+     
+
               </DropdownMenuItem>
+                         </Link>
+                           <Link href="/dashboard">
               <DropdownMenuItem>
                 <CreditCard />
-                Billing
+                Dashboard
               </DropdownMenuItem>
+              </Link>
+               <Link href="/dashboard/notifications">
               <DropdownMenuItem>
                 <Bell />
                 Notifications
               </DropdownMenuItem>
+              </Link>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
-              <LogOut />
-              Log out
+            <DropdownMenuItem onClick={() => signOutAction()}>
+              <LogOut/>
+                Log out
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
