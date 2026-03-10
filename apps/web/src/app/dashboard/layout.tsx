@@ -14,11 +14,12 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar"
 
+import { DashboardBreadcrumbs } from "@/components/app/Breadcrumbs";
+
 
 export const metadata: Metadata = {
-  title: "Create a Transaction",
-  description:
-    "This page is used to create a transaction (income, expense)",
+  title: "Dashboard — Budgetly",
+  description: "Overview of your account, balances, and recent activity.",
 };
 
 export default function RootLayout({
@@ -26,6 +27,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
   return (
   <SidebarProvider>
       <AppSidebar />
@@ -36,13 +38,7 @@ export default function RootLayout({
             orientation="vertical"
             className="mr-2 data-[orientation=vertical]:h-4"
           />
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbPage>Dashboard</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
+        <DashboardBreadcrumbs />
         </header>
         <div className="pt-10 pl-20">
             {children}

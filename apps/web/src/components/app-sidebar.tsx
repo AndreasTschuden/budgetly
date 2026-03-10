@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Plus } from "lucide-react";
+import { Plus , Banknote, Goal} from "lucide-react";
 import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -7,6 +7,7 @@ import { Calendars } from "@/components/calendars";
 import { DatePicker } from "@/components/date-picker";
 import { NavUser } from "@/components/nav-user";
 import Link from "next/link";
+
 import {
   Sidebar,
   SidebarContent,
@@ -21,37 +22,24 @@ import {
 
 // This is sample data.
 
-export async function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
-    
+export async function AppSidebar({
+  ...props
+}: React.ComponentProps<typeof Sidebar>) {
   const session = await auth.api.getSession({
-    headers: await headers() 
-  })
+    headers: await headers(),
+  });
 
   const user = await prisma.users.findUnique({
-    where : {
-      id : session?.user.id
-    }
-  })
+    where: {
+      id: session?.user.id,
+    },
+  });
   const data = {
     user: {
       name: user?.firstname || "Undefiened",
       email: user?.email || "Undefiened",
-      avatar: "/asd.jpg",
+      avatar: "",
     },
-    calendars: [
-      {
-        name: "My Calendars",
-        items: ["Personal", "Work", "Family"],
-      },
-      {
-        name: "Favorites",
-        items: ["Holidays", "Birthdays"],
-      },
-      {
-        name: "Other",
-        items: ["Travel", "Reminders", "Deadlines"],
-      },
-    ],
   };
 
   return (
@@ -62,7 +50,22 @@ export async function AppSidebar({ ...props }: React.ComponentProps<typeof Sideb
       <SidebarContent>
         <DatePicker />
         <SidebarSeparator className="mx-0" />
-        <Calendars calendars={data.calendars} />
+        <div className="p-2 flex flex-col gap-1">
+          <Link
+            href="/dashboard/create-monthly-fixed-cost"
+            className="flex items-center gap-2 p-2 text-sm rounded-md hover:bg-gray-100 active:bg-gray-200 transition-colors"
+          >
+            <Banknote />
+            <span>Monthly Fixed Costs</span>
+          </Link>
+          <Link
+            href="/dashboard/create-saving-goal"
+            className="flex items-center gap-2 p-2 text-sm rounded-md hover:bg-gray-100 active:bg-gray-200 transition-colors"
+          >
+            <Goal />
+            <span>New Saving Goal</span>
+          </Link>
+        </div>
       </SidebarContent>
       <SidebarFooter>
         <SidebarMenu>
