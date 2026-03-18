@@ -1,15 +1,22 @@
 import React from 'react'
 import { ExpenseVSIncomeChart } from "@/components/app/charts/ExpenseVSIncomeChart"
-import { getBarChartData } from "@/actions/chart"
+import { IncomeVsExpenseDoughnut } from "@/components/app/charts/IncomeVsExpenseDoughnut"
+import { getBarChartData, getIncomeVsExpenseTotal } from "@/actions/chart"
 
 
 const Dashboard = async () => {
 
-  const result = await getBarChartData()
+  const lineChartData = await getBarChartData()
+  const doughnutData = await getIncomeVsExpenseTotal()
 
   return (
-    <div>
-      <ExpenseVSIncomeChart data={result}/>
+    <div className="flex flex-col lg:flex-row gap-8 w-full h-full">
+      <div className="flex-[2]">
+        <ExpenseVSIncomeChart data={lineChartData}/>
+      </div>
+      <div className="flex-1">
+        <IncomeVsExpenseDoughnut data={doughnutData}/>
+      </div>
     </div>
   )
 }

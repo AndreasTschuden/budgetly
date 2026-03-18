@@ -40,7 +40,7 @@ export default function RootLayout({
           />
         <DashboardBreadcrumbs />
         </header>
-        <div className="pt-10 pl-20">
+        <div className="pt-10 pl-20 pr-20">
             {children}
         </div>
       </SidebarInset>

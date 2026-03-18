@@ -28,14 +28,12 @@ export function ExpenseVSIncomeChart({ data }: { data: any }) {
   };
 
   return (
-    <div className="space-y-8">
-      <div className="w-full max-w-2xl p-10 bg-gray-50 rounded-2xl">
-        <div className="flex justify-between items-center">
-          <h2 className="text-lg font-semibold mb-2">Income vs Expense</h2>
-          <p className="text-sm font-light mb-2">Last 15 days</p>
-        </div>
-        <Line data={lineData} options={lineOptions} className="aspect-video" />
+    <div className="w-full p-10 bg-gray-50 rounded-2xl h-full">
+      <div className="flex justify-between items-center mb-6">
+        <h2 className="text-lg font-semibold">Income vs Expense</h2>
+        <p className="text-sm font-light">Last 15 days</p>
       </div>
+      <Line data={lineData} options={lineOptions} className="aspect-video" />
     </div>
   );
 }

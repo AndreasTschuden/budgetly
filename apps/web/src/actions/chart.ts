@@ -68,3 +68,48 @@ export async function getBarChartData() {
   }; 
 }
 
+export async function getIncomeVsExpenseTotal() {
+
+  const transactions = await prisma.transactions.findMany();
+
+  const last30Days = new Date();
+  last30Days.setDate(last30Days.getDate() - 30);
+  last30Days.setHours(0, 0, 0, 0);
+
+  let totalIncome = 0;
+  let totalExpense = 0;
+
+  transactions.forEach((t) => {
+    const transactionDate = new Date(t.transaction_date);
+    transactionDate.setHours(0, 0, 0, 0);
+
+    if (transactionDate < last30Days) return;
+
+    const amount = Number(t.amount);
+
+    if (t.transaction_type === 'income') {
+      totalIncome += amount;
+    } else {
+      totalExpense += amount;
+    }
+  });
+
+  return {
+    labels: ['Income', 'Expense'],
+    datasets: [
+      {
+        data: [totalIncome, totalExpense],
+        backgroundColor: [
+          'rgba(34,197,94,0.8)',
+          'rgba(239,68,68,0.8)',
+        ],
+        borderColor: [
+          'rgba(34,197,94,1)',
+          'rgba(239,68,68,1)',
+        ],
+        borderWidth: 2,
+      },
+    ],
+  };
+}
+
