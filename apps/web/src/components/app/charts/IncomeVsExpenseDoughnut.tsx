@@ -25,8 +25,8 @@ export function IncomeVsExpenseDoughnut({ data }: { data: IncomeVsExpenseDoughnu
   return (
     <div className="flex h-full w-full flex-col rounded-2xl bg-gray-50 p-4 sm:p-6 lg:p-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-semibold">Income vs Expense</h2>
-        <p className="text-sm font-light">Last 30 Days</p>
+        <h2 className="text-lg font-semibold">Expenses </h2>
+        <p className="text-sm font-light">Letzte 30 Tage</p>
       </div>
       <div className="flex flex-1 items-center justify-center">
         <Doughnut data={data} options={doughnutOptions} />

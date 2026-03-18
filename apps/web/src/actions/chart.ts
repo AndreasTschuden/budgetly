@@ -1,8 +1,5 @@
 "use server"
 
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
-import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 export async function getBarChartData() {
@@ -68,48 +65,98 @@ export async function getBarChartData() {
   }; 
 }
 
-export async function getIncomeVsExpenseTotal() {
-
-  const transactions = await prisma.transactions.findMany();
-
+export async function getExpenseByCategoryData() {
   const last30Days = new Date();
   last30Days.setDate(last30Days.getDate() - 30);
   last30Days.setHours(0, 0, 0, 0);
 
-  let totalIncome = 0;
-  let totalExpense = 0;
-
-  transactions.forEach((t) => {
-    const transactionDate = new Date(t.transaction_date);
-    transactionDate.setHours(0, 0, 0, 0);
-
-    if (transactionDate < last30Days) return;
-
-    const amount = Number(t.amount);
-
-    if (t.transaction_type === 'income') {
-      totalIncome += amount;
-    } else {
-      totalExpense += amount;
-    }
+  const transactions = await prisma.transactions.findMany({
+    where: {
+      transaction_type: "expense",
+      transaction_date: {
+        gte: last30Days,
+      },
+    },
+    include: {
+      categories: true,
+    },
   });
 
+  const expensesByCategory: Record<string, number> = {};
+
+  transactions.forEach((transaction) => {
+    const categoryName = transaction.categories?.name ?? "Uncategorized";
+    expensesByCategory[categoryName] =
+      (expensesByCategory[categoryName] ?? 0) + Number(transaction.amount);
+  });
+
+  const entries = Object.entries(expensesByCategory).map(([category, amount]) => ({
+    category,
+    amount,
+  }));
+  const sortedEntries = entries.sort((a, b) => b.amount - a.amount);
+
+  const topEntries = sortedEntries.slice(0, 4);
+  const otherEntries = sortedEntries.slice(4);
+
+  if (otherEntries.length) {
+    const othersSum = otherEntries.reduce((sum, entry) => sum + entry.amount, 0);
+    topEntries.push({ category: "Others", amount: othersSum });
+  }
+
+  const labels = topEntries.map((entry) => entry.category);
+  const amounts = topEntries.map((entry) => entry.amount);
+
+  if (labels.length === 0) {
+    return {
+      labels: ["No expenses"],
+      datasets: [
+        {
+          data: [1],
+          backgroundColor: ["rgba(156,163,175,0.6)"],
+          borderColor: ["rgba(156,163,175,1)"],
+          borderWidth: 2,
+        },
+      ],
+    };
+  }
+
+  const backgroundPalette = [
+    "rgba(239,68,68,0.8)",
+    "rgba(220,38,38,0.8)",
+    "rgba(185,28,28,0.8)",
+    "rgba(153,27,27,0.8)",
+    "rgba(127,29,29,0.8)",
+    "rgba(190,18,60,0.8)",
+    "rgba(153,27,27,0.75)",
+    "rgba(185,28,28,0.75)",
+    "rgba(220,38,38,0.75)",
+  ];
+  const borderPalette = [
+    "rgba(239,68,68,1)",
+    "rgba(220,38,38,1)",
+    "rgba(185,28,28,1)",
+    "rgba(153,27,27,1)",
+    "rgba(127,29,29,1)",
+    "rgba(190,18,60,1)",
+    "rgba(153,27,27,0.95)",
+    "rgba(185,28,28,0.95)",
+    "rgba(220,38,38,0.95)",
+  ];
+
   return {
-    labels: ['Income', 'Expense'],
+    labels,
     datasets: [
       {
-        data: [totalIncome, totalExpense],
-        backgroundColor: [
-          'rgba(34,197,94,0.8)',
-          'rgba(239,68,68,0.8)',
-        ],
-        borderColor: [
-          'rgba(34,197,94,1)',
-          'rgba(239,68,68,1)',
-        ],
+        data: amounts,
+        backgroundColor: labels.map(
+          (_, index) => backgroundPalette[index % backgroundPalette.length],
+        ),
+        borderColor: labels.map(
+          (_, index) => borderPalette[index % borderPalette.length],
+        ),
         borderWidth: 2,
       },
     ],
   };
 }
-
