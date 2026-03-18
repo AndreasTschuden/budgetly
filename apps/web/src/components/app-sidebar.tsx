@@ -56,7 +56,7 @@ export async function AppSidebar({
             className="flex items-center gap-2 p-2 text-sm rounded-md hover:bg-gray-100 active:bg-gray-200 transition-colors"
           >
             <Banknote />
-            <span>Monthly Fixed Costs</span>
+            <span>New Monthly Fixed Costs</span>
           </Link>
           <Link
             href="/dashboard/create-saving-goal"
