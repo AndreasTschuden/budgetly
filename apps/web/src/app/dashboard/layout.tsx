@@ -1,12 +1,6 @@
 import type { Metadata } from "next";
 
 import { AppSidebar } from "@/components/app-sidebar"
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-} from "@/components/ui/breadcrumb"
 import { Separator } from "@/components/ui/separator"
 import {
   SidebarInset,
@@ -27,23 +21,22 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-
   return (
-  <SidebarProvider>
+    <SidebarProvider>
       <AppSidebar />
       <SidebarInset>
-        <header className="sticky top-0 flex h-16 shrink-0 items-center gap-2 border-b bg-background px-4">
+        <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center gap-2 border-b bg-background px-3 sm:px-4">
           <SidebarTrigger className="-ml-1" />
           <Separator
             orientation="vertical"
             className="mr-2 data-[orientation=vertical]:h-4"
           />
-        <DashboardBreadcrumbs />
+          <DashboardBreadcrumbs />
         </header>
-        <div className="pt-10 pl-20 pr-20">
-            {children}
+        <div className="w-full px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
+          {children}
         </div>
       </SidebarInset>
     </SidebarProvider>
-    );
+  );
 }

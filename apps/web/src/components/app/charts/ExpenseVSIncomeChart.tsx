@@ -3,6 +3,7 @@
 import { Line } from "react-chartjs-2";
 import {
   Chart as ChartJS,
+  ChartData,
   CategoryScale,
   LinearScale,
   PointElement,
@@ -13,8 +14,10 @@ import {
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Tooltip, Legend);
 
-export function ExpenseVSIncomeChart({ data }: { data: any }) {
-  const lineData = {
+type ExpenseVsIncomeChartData = ChartData<"line", number[], string>;
+
+export function ExpenseVSIncomeChart({ data }: { data: ExpenseVsIncomeChartData }) {
+  const lineData: ExpenseVsIncomeChartData = {
     labels: data.labels,
     datasets: data.datasets,
   };
@@ -28,12 +31,14 @@ export function ExpenseVSIncomeChart({ data }: { data: any }) {
   };
 
   return (
-    <div className="w-full p-10 bg-gray-50 rounded-2xl h-full">
-      <div className="flex justify-between items-center mb-6">
+    <div className="h-full w-full rounded-2xl bg-gray-50 p-4 sm:p-6 lg:p-8">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-lg font-semibold">Income vs Expense</h2>
         <p className="text-sm font-light">Last 15 days</p>
       </div>
-      <Line data={lineData} options={lineOptions} className="aspect-video" />
+      <div className="min-h-[220px] sm:min-h-[280px]">
+        <Line data={lineData} options={lineOptions} className="aspect-video" />
+      </div>
     </div>
   );
 }

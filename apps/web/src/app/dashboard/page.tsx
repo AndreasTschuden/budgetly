@@ -10,11 +10,11 @@ const Dashboard = async () => {
   const doughnutData = await getIncomeVsExpenseTotal()
 
   return (
-    <div className="flex flex-col lg:flex-row gap-8 w-full h-full">
-      <div className="flex-[2]">
+    <div className="flex w-full flex-col gap-6 lg:flex-row lg:items-stretch">
+      <div className="min-w-0 flex-[2]">
         <ExpenseVSIncomeChart data={lineChartData}/>
       </div>
-      <div className="flex-1">
+      <div className="min-w-0 flex-1">
         <IncomeVsExpenseDoughnut data={doughnutData}/>
       </div>
     </div>
