@@ -2,14 +2,10 @@ import React from "react";
 import { ExpenseVSIncomeChart } from "@/components/app/charts/ExpenseVSIncomeChart";
 import { IncomeVsExpenseDoughnut } from "@/components/app/charts/IncomeVsExpenseDoughnut";
 import { getBarChartData, getExpenseByCategoryData } from "@/actions/chart";
-import { getSavingGoals } from "@/actions/get-saving-goals";
+import { getSavingGoals} from "@/actions/saving-goals";
+import { SavingGoalCard } from "@/components/app/SavingGoalCard"
 
-const formatCurrency = (value: number) =>
-  new Intl.NumberFormat("de-DE", {
-    style: "currency",
-    currency: "EUR",
-    minimumFractionDigits: 2,
-  }).format(value);
+
 
 const Dashboard = async () => {
   const lineChartData = await getBarChartData();
@@ -20,7 +16,7 @@ const Dashboard = async () => {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex w-full flex-col gap-6 lg:flex-row lg:items-stretch">
-        <div className="min-w-0 flex-[2]">
+        <div className="min-w-0 flex-2">
           <ExpenseVSIncomeChart data={lineChartData} />
         </div>
         <div className="min-w-0 flex-1">
@@ -50,54 +46,7 @@ const Dashboard = async () => {
                       );
 
                 return (
-                  <article
-                    key={goal.id}
-                    className="flex h-full flex-col justify-between gap-4 rounded-2xl border border-gray-200/80 bg-white/60 p-4 shadow-sm"
-                  >
-                    <div className="flex items-start justify-between gap-4">
-                      <div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gray-400">
-                          Ziel
-                        </p>
-                        <h3 className="text-lg font-semibold text-slate-900">
-                          {goal.name}
-                        </h3>
-                      </div>
-                      <div className="flex gap-2">
-                        <button
-                          type="button"
-                          className="rounded-full border border-sky-300 bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-500 shadow-sm transition hover:bg-sky-100"
-                        >
-                          Edit
-                        </button>
-                        <button
-                          type="button"
-                          className="rounded-full border border-red-300 bg-red-50 px-3 py-1 text-xs font-semibold text-red-500 shadow-sm transition hover:bg-red-100"
-                        >
-                          Delete
-                        </button>
-                      </div>
-                    </div>
-                    <p className="text-sm text-slate-500">
-                      {goal.description ?? "Keine Beschreibung vorhanden"}
-                    </p>
-                    <div className="text-sm font-semibold text-slate-700">
-                      {formatCurrency(goal.currentAmount)} /{" "}
-                      {formatCurrency(goal.targetAmount)}
-                    </div>
-                    <div className="flex flex-col gap-2">
-                      <div className="flex items-center justify-between text-[0.65rem] uppercase tracking-[0.4em] text-gray-500">
-                        <span>Fortschritt</span>
-                        <span>{Math.floor(progress)}%</span>
-                      </div>
-                      <div className="h-1.5 overflow-hidden rounded-full bg-slate-200">
-                        <div
-                          className="h-full rounded-full bg-sky-500"
-                          style={{ width: `${progress}%` }}
-                        />
-                      </div>
-                    </div>
-                  </article>
+                  <SavingGoalCard goal={goal} key={goal.id} progress={progress}/>
                 );
               })}
             </div>

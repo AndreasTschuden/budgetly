@@ -31,3 +31,15 @@ export async function getSavingGoals(): Promise<SavingGoalCardType[]> {
     completedAt: goal.completed_at?.toISOString() ?? null,
   }));
 }
+
+export async function deleteSavingGoal(savingGoalId : string) {
+  
+  const success = await prisma.saving_goals.delete({
+    where : {
+      id : savingGoalId
+    }
+  })
+
+  console.log(success)
+
+}
