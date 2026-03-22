@@ -83,6 +83,36 @@ export const transactionSchema = z.object({
   description: z.string().optional(),
 });
 
+export const recurringTransactionSchema = z
+  .object({
+    type: z.enum(["income", "expense"]),
+    category: z.string().min(1, "Kategorie ist erforderlich"),
+    amount: z
+      .number("Betrag muss eine Zahl sein")
+      .positive("Betrag muss größer als 0 sein"),
+    frequency: z.enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"]),
+    interval: z
+      .number({ invalid_type_error: "Interval muss eine Zahl sein" })
+      .int("Interval muss eine ganze Zahl sein")
+      .positive("Interval muss mindestens 1 sein"),
+    startDate: z.string().min(1, "Startdatum ist erforderlich"),
+    endDate: z.string().optional(),
+    description: z.string().optional(),
+  })
+  .superRefine((data, ctx) => {
+    if (data.endDate && new Date(data.endDate) < new Date(data.startDate)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["endDate"],
+        message: "Enddatum muss nach dem Startdatum liegen",
+      });
+    }
+  });
+
+export type RecurringTransactionFormValues = z.infer<
+  typeof recurringTransactionSchema
+>;
+
 export const savingGoalSchema = z.object({
   name: z
     .string()
