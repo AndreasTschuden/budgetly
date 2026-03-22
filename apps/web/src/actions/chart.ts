@@ -1,10 +1,23 @@
-"use server"
+"use server";
 
 import { prisma } from "@/lib/prisma";
+import { auth } from "@/lib/auth";
+import { headers } from "next/headers";
 
 export async function getBarChartData() {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
 
-    const transactions = await prisma.transactions.findMany();
+  if (!session) {
+    throw new Error("No user logged in")
+  }
+
+  const transactions = await prisma.transactions.findMany({
+    where: {
+      users_id: session.user.id,
+    },
+  });
 
   // letzte 15 Tage Labels
   const days = Array.from({ length: 15 }, (_, i) => {
@@ -15,14 +28,14 @@ export async function getBarChartData() {
   });
 
   const labels = days.map((d) =>
-    d.toLocaleDateString('de-AT', { day: '2-digit', month: '2-digit' })
+    d.toLocaleDateString("de-AT", { day: "2-digit", month: "2-digit" }),
   );
 
   const incomeMap: Record<string, number> = {};
   const expenseMap: Record<string, number> = {};
 
   days.forEach((d) => {
-    const key = d.toISOString().split('T')[0];
+    const key = d.toISOString().split("T")[0];
     incomeMap[key] = 0;
     expenseMap[key] = 0;
   });
@@ -30,13 +43,13 @@ export async function getBarChartData() {
   transactions.forEach((t) => {
     const date = new Date(t.transaction_date);
     date.setHours(0, 0, 0, 0);
-    const key = date.toISOString().split('T')[0];
+    const key = date.toISOString().split("T")[0];
 
     if (!(key in incomeMap)) return;
 
     const amount = Number(t.amount);
 
-    if (t.transaction_type === 'income') {
+    if (t.transaction_type === "income") {
       incomeMap[key] += amount;
     } else {
       expenseMap[key] += amount;
@@ -50,19 +63,19 @@ export async function getBarChartData() {
     labels,
     datasets: [
       {
-        label: 'Income',
+        label: "Income",
         data: incomeData,
-        borderColor: 'rgba(34,197,94,1)',
-        backgroundColor: 'rgba(34,197,94,0.5)',
+        borderColor: "rgba(34,197,94,1)",
+        backgroundColor: "rgba(34,197,94,0.5)",
       },
       {
-        label: 'Expense',
+        label: "Expense",
         data: expenseData,
-        borderColor: 'rgba(239,68,68,1)',
-        backgroundColor: 'rgba(239,68,68,0.5)',
+        borderColor: "rgba(239,68,68,1)",
+        backgroundColor: "rgba(239,68,68,0.5)",
       },
     ],
-  }; 
+  };
 }
 
 export async function getExpenseByCategoryData() {
@@ -70,8 +83,17 @@ export async function getExpenseByCategoryData() {
   last30Days.setDate(last30Days.getDate() - 30);
   last30Days.setHours(0, 0, 0, 0);
 
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  if (!session) {
+    throw new Error("No user logged in")
+  }
+
   const transactions = await prisma.transactions.findMany({
     where: {
+      users_id : session.user.id,
       transaction_type: "expense",
       transaction_date: {
         gte: last30Days,
@@ -90,17 +112,22 @@ export async function getExpenseByCategoryData() {
       (expensesByCategory[categoryName] ?? 0) + Number(transaction.amount);
   });
 
-  const entries = Object.entries(expensesByCategory).map(([category, amount]) => ({
-    category,
-    amount,
-  }));
+  const entries = Object.entries(expensesByCategory).map(
+    ([category, amount]) => ({
+      category,
+      amount,
+    }),
+  );
   const sortedEntries = entries.sort((a, b) => b.amount - a.amount);
 
   const topEntries = sortedEntries.slice(0, 4);
   const otherEntries = sortedEntries.slice(4);
 
   if (otherEntries.length) {
-    const othersSum = otherEntries.reduce((sum, entry) => sum + entry.amount, 0);
+    const othersSum = otherEntries.reduce(
+      (sum, entry) => sum + entry.amount,
+      0,
+    );
     topEntries.push({ category: "Others", amount: othersSum });
   }
 
