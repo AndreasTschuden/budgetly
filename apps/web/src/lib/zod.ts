@@ -82,3 +82,22 @@ export const transactionSchema = z.object({
   date: z.string().min(1, "Datum ist erforderlich"),
   description: z.string().optional(),
 });
+
+export const savingGoalSchema = z.object({
+  name: z
+    .string()
+    .min(3, "Name muss mindestens 3 Zeichen lang sein")
+    .max(120, "Name darf maximal 120 Zeichen lang sein"),
+  description: z
+    .string()
+    .max(255, "Beschreibung darf maximal 255 Zeichen lang sein")
+    .optional(),
+  targetAmount: z
+    .number("Zielbetrag muss eine Zahl sein" )
+    .positive("Zielbetrag muss größer als 0 sein"),
+  currentAmount: z
+    .number("Aktueller Betrag muss eine Zahl sein")
+    .min(0, "Aktueller Betrag darf nicht negativ sein"),
+});
+
+export type SavingGoalFormValues = z.infer<typeof savingGoalSchema>;
