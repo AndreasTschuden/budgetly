@@ -54,25 +54,6 @@ const CreateRecurringTransactionsForm = ({
     },
   })
 
-    const Box = ({
-    type,
-    label,
-    className,
-  }: {
-    type: "income" | "expense";
-    label: string;
-    className: string;
-  }) => (
-    <div
-      onClick={() => setValue("type", type)}
-      className={`flex-1 cursor-pointer p-10 flex items-center justify-center rounded-lg font-bold text-xl transition-transform transform ${
-        selectedType === type ? "scale-105 shadow-lg" : "opacity-30"
-      } ${className}`}
-    >
-      {label}
-    </div>
-  );
-
   const selectedType = watch("type")
 
   const onSubmit = async (data: RecurringTransactionFormValues) => {
@@ -98,23 +79,35 @@ const CreateRecurringTransactionsForm = ({
     return `${yyyy}-${mm}-${dd}`
   }
 
+  const Box = ({
+    type,
+    label,
+    className,
+  }: {
+    type: "income" | "expense"
+    label: string
+    className: string
+  }) => (
+    <div
+      onClick={() => setValue("type", type)}
+      className={`flex-1 cursor-pointer p-10 flex items-center justify-center rounded-lg font-bold text-xl transition-transform transform ${
+        selectedType === type ? "scale-105 shadow-lg" : "opacity-30"
+      } ${className}`}
+    >
+      {label}
+    </div>
+  )
+
   return (
-    <div className="w-full max-w-4xl flex flex-col gap-6">
-      <div>
-        <h2 className="text-2xl font-semibold">Wiederkehrende Transaktion</h2>
-        <p className="text-sm text-gray-500">
-          Plane regelmäßige Zahlungen oder Einnahmen und lasse sie automatisch
-          wiederholen.
-        </p>
-      </div>
-
+    <>
+      <h2 className="text-2xl font-semibold">Wiederkehrende Transaktion</h2>
+      <p className="mb-5 text-gray-500">
+        Plane automatische Einnahmen oder Ausgaben, die regelmäßig ausgeführt
+        werden sollen.
+      </p>
       {error && <p className="text-sm text-destructive">{error}</p>}
-
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        className="flex w-full flex-col gap-6"
-      >
-         <div className="flex w-full max-w-4xl gap-6 mb-8">
+      <div className="w-full min-h-screen flex flex-col">
+        <div className="flex w-full max-w-4xl gap-6 mb-8">
           <Box
             type="income"
             label="Income"
@@ -127,126 +120,144 @@ const CreateRecurringTransactionsForm = ({
           />
         </div>
 
-        <div className="flex flex-col space-y-2">
-          <Label htmlFor="amount">Betrag</Label>
-          <Input
-            id="amount"
-            type="number"
-            step="0.01"
-            {...register("amount", { valueAsNumber: true })}
-            className={errors.amount && "border-red-500"}
-          />
-          {errors.amount && (
-            <p className="text-sm text-destructive">{errors.amount.message}</p>
-          )}
-        </div>
-
-        <div className="flex flex-col space-y-2">
-          <Label htmlFor="category">Kategorie</Label>
-          <Select
-            value={watch("category")}
-            onValueChange={(value) => setValue("category", value)}
-          >
-            <SelectTrigger className="w-full">
-              <SelectValue placeholder="Wähle eine Kategorie" />
-            </SelectTrigger>
-            <SelectContent>
-              {(selectedType === "expense"
-                ? categories.expenseCategories
-                : categories.incomeCategories
-              ).map((cat) => (
-                <SelectItem key={cat} value={cat}>
-                  {cat}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          {errors.category && (
-            <p className="text-sm text-destructive">
-              {errors.category.message}
-            </p>
-          )}
-        </div>
-
-        <div className="grid grid-cols-2 gap-4">
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className="w-full max-w-4xl flex flex-col gap-6"
+        >
           <div className="flex flex-col space-y-2">
-            <Label htmlFor="frequency">Frequenz</Label>
+            <Label htmlFor="amount">Betrag</Label>
+            <div className="flex gap-2">
+              <div
+                className={`flex border border-gray-200 shadow-xs rounded-sm w-10 items-center justify-center ${
+                  errors.amount && "border-red-500"
+                }`}
+              >
+                <strong>€</strong>
+              </div>
+              <Input
+                id="amount"
+                type="number"
+                step="0.01"
+                {...register("amount", { valueAsNumber: true })}
+                className={errors.amount && "border-red-500"}
+              />
+            </div>
+            {errors.amount && (
+              <p className="text-sm text-destructive">{errors.amount.message}</p>
+            )}
+          </div>
+
+          <div className="flex flex-col space-y-2 w-full">
+            <Label htmlFor="category">Kategorie</Label>
             <Select
-              value={watch("frequency")}
-              onValueChange={(value) => setValue("frequency", value as any)}
+              value={watch("category")}
+              onValueChange={(value) => setValue("category", value)}
             >
               <SelectTrigger className="w-full">
-                <SelectValue placeholder="Select frequency" />
+                <SelectValue placeholder="Wähle eine Kategorie" />
               </SelectTrigger>
               <SelectContent>
-                {frequencyOptions.map((option) => (
-                  <SelectItem key={option.value} value={option.value}>
-                    {option.label}
+                {(selectedType === "expense"
+                  ? categories.expenseCategories
+                  : categories.incomeCategories
+                ).map((cat) => (
+                  <SelectItem key={cat} value={cat}>
+                    {cat}
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
-          </div>
-          <div className="flex flex-col space-y-2">
-            <Label htmlFor="interval">Intervall</Label>
-            <Input
-              id="interval"
-              type="number"
-              step="1"
-              min={1}
-              {...register("interval", { valueAsNumber: true })}
-              className={errors.interval && "border-red-500"}
-            />
-            {errors.interval && (
+            {errors.category && (
               <p className="text-sm text-destructive">
-                {errors.interval.message}
+                {errors.category.message}
               </p>
             )}
           </div>
-        </div>
 
-        <div className="grid grid-cols-2 gap-4">
-          <div className="flex flex-col space-y-2">
-            <Label htmlFor="startDate">Startdatum</Label>
-            <div className="flex gap-2">
-              <Input
-                id="startDate"
-                type="date"
-                {...register("startDate")}
-                className={errors.startDate && "border-red-500"}
-              />
-              <Button
-                variant="outline"
-                onClick={() => setValue("startDate", today())}
+          <div className="grid grid-cols-2 gap-4">
+            <div className="flex flex-col space-y-2">
+              <Label htmlFor="frequency">Frequenz</Label>
+              <Select
+                value={watch("frequency")}
+                onValueChange={(value) => setValue("frequency", value as any)}
               >
-                Heute
-              </Button>
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder="Frequenz wählen" />
+                </SelectTrigger>
+                <SelectContent>
+                  {frequencyOptions.map((option) => (
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
-            {errors.startDate && (
-              <p className="text-sm text-destructive">
-                {errors.startDate.message}
-              </p>
-            )}
+            <div className="flex flex-col space-y-2">
+              <Label htmlFor="interval">Intervall (Faktor)</Label>
+              <Input
+                id="interval"
+                type="number"
+                step="1"
+                min={1}
+                {...register("interval", { valueAsNumber: true })}
+                className={errors.interval && "border-red-500"}
+              />
+              {errors.interval && (
+                <p className="text-sm text-destructive">
+                  {errors.interval.message}
+                </p>
+              )}
+            </div>
           </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div className="flex flex-col space-y-2">
+              <Label htmlFor="startDate">Startdatum</Label>
+              <div className="flex gap-2">
+                <Input
+                  id="startDate"
+                  type="date"
+                  {...register("startDate")}
+                  className={errors.startDate && "border-red-500"}
+                />
+                <Button
+                  variant="outline"
+                  onClick={() =>
+                    setValue("startDate", today(), { shouldValidate: false })
+                  }
+                >
+                  Today
+                </Button>
+              </div>
+              {errors.startDate && (
+                <p className="text-sm text-destructive">
+                  {errors.startDate.message}
+                </p>
+              )}
+            </div>
+            <div className="flex flex-col space-y-2">
+              <Label htmlFor="endDate">Enddatum (optional)</Label>
+              <Input id="endDate" type="date" {...register("endDate")} />
+              {errors.endDate && (
+                <p className="text-sm text-destructive">
+                  {errors.endDate.message}
+                </p>
+              )}
+            </div>
+          </div>
+
           <div className="flex flex-col space-y-2">
-            <Label htmlFor="endDate">Enddatum (optional)</Label>
-            <Input id="endDate" type="date" {...register("endDate")} />
-            {errors.endDate && (
-              <p className="text-sm text-destructive">{errors.endDate.message}</p>
-            )}
+            <Label htmlFor="description">Beschreibung (optional)</Label>
+            <Input id="description" {...register("description")} />
           </div>
-        </div>
 
-        <div className="flex flex-col space-y-2">
-          <Label htmlFor="description">Beschreibung (optional)</Label>
-          <Input id="description" {...register("description")} />
-        </div>
-
-        <Button type="submit" className="w-1/2 py-4 text-lg">
-          Wiederkehrende Transaktion speichern
-        </Button>
-      </form>
-    </div>
+          <Button type="submit" className="w-2/4 py-4 text-lg">
+            Wiederkehrende Transaktion speichern
+          </Button>
+        </form>
+      </div>
+    </>
   )
 }
 
