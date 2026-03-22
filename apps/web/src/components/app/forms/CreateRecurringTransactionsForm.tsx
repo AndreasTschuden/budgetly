@@ -1,37 +1,37 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { useForm } from "react-hook-form"
-import { zodResolver } from "@hookform/resolvers/zod"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
+} from "@/components/ui/select";
 import {
   RecurringTransactionFormValues,
   recurringTransactionSchema,
-} from "@/lib/zod"
-import { createRecurringTransaction } from "@/actions/recurring-transactions"
+} from "@/lib/zod";
+import { createRecurringTransaction } from "@/actions/recurring-transactions";
 
 const frequencyOptions = [
   { value: "DAILY", label: "Täglich" },
   { value: "WEEKLY", label: "Wöchentlich" },
   { value: "MONTHLY", label: "Monatlich" },
   { value: "YEARLY", label: "Jährlich" },
-]
+];
 
 const CreateRecurringTransactionsForm = ({
   categories,
 }: {
-  categories: CategoriesFetchType
+  categories: CategoriesFetchType;
 }) => {
-  const [error, setError] = useState<string>("")
+  const [error, setError] = useState<string>("");
 
   const {
     register,
@@ -52,41 +52,41 @@ const CreateRecurringTransactionsForm = ({
       endDate: "",
       description: "",
     },
-  })
+  });
 
-  const selectedType = watch("type")
+  const selectedType = watch("type");
 
   const onSubmit = async (data: RecurringTransactionFormValues) => {
-    setError("")
+    setError("");
 
     try {
-      await createRecurringTransaction(data)
-      reset()
+      await createRecurringTransaction(data);
+      reset();
     } catch (err) {
       const message =
         err instanceof Error
           ? err.message
-          : "Fehler beim Anlegen der wiederkehrenden Transaktion"
-      setError(message)
+          : "Fehler beim Anlegen der wiederkehrenden Transaktion";
+      setError(message);
     }
-  }
+  };
 
   const today = () => {
-    const now = new Date()
-    const yyyy = now.getFullYear()
-    const mm = String(now.getMonth() + 1).padStart(2, "0")
-    const dd = String(now.getDate()).padStart(2, "0")
-    return `${yyyy}-${mm}-${dd}`
-  }
+    const now = new Date();
+    const yyyy = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const dd = String(now.getDate()).padStart(2, "0");
+    return `${yyyy}-${mm}-${dd}`;
+  };
 
   const Box = ({
     type,
     label,
     className,
   }: {
-    type: "income" | "expense"
-    label: string
-    className: string
+    type: "income" | "expense";
+    label: string;
+    className: string;
   }) => (
     <div
       onClick={() => setValue("type", type)}
@@ -96,7 +96,7 @@ const CreateRecurringTransactionsForm = ({
     >
       {label}
     </div>
-  )
+  );
 
   return (
     <>
@@ -143,7 +143,9 @@ const CreateRecurringTransactionsForm = ({
               />
             </div>
             {errors.amount && (
-              <p className="text-sm text-destructive">{errors.amount.message}</p>
+              <p className="text-sm text-destructive">
+                {errors.amount.message}
+              </p>
             )}
           </div>
 
@@ -222,6 +224,7 @@ const CreateRecurringTransactionsForm = ({
                   className={errors.startDate && "border-red-500"}
                 />
                 <Button
+                  type="button"
                   variant="outline"
                   onClick={() =>
                     setValue("startDate", today(), { shouldValidate: false })
@@ -258,7 +261,7 @@ const CreateRecurringTransactionsForm = ({
         </form>
       </div>
     </>
-  )
-}
+  );
+};
 
-export { CreateRecurringTransactionsForm }
+export { CreateRecurringTransactionsForm };
