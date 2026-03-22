@@ -54,6 +54,25 @@ const CreateRecurringTransactionsForm = ({
     },
   })
 
+    const Box = ({
+    type,
+    label,
+    className,
+  }: {
+    type: "income" | "expense";
+    label: string;
+    className: string;
+  }) => (
+    <div
+      onClick={() => setValue("type", type)}
+      className={`flex-1 cursor-pointer p-10 flex items-center justify-center rounded-lg font-bold text-xl transition-transform transform ${
+        selectedType === type ? "scale-105 shadow-lg" : "opacity-30"
+      } ${className}`}
+    >
+      {label}
+    </div>
+  );
+
   const selectedType = watch("type")
 
   const onSubmit = async (data: RecurringTransactionFormValues) => {
@@ -95,23 +114,17 @@ const CreateRecurringTransactionsForm = ({
         onSubmit={handleSubmit(onSubmit)}
         className="flex w-full flex-col gap-6"
       >
-        <div className="flex w-full max-w-4xl gap-6">
-          {[
-            { type: "income", label: "Income" },
-            { type: "expense", label: "Expense" },
-          ].map((box) => (
-            <div
-              key={box.type}
-              onClick={() => setValue("type", box.type as "income" | "expense")}
-              className={`flex-1 cursor-pointer rounded-lg border-2 p-6 text-center font-bold text-lg transition-transform ${
-                selectedType === box.type
-                  ? "scale-105 border-green-500 text-green-600"
-                  : "border-gray-200/60 text-gray-500"
-              }`}
-            >
-              {box.label}
-            </div>
-          ))}
+         <div className="flex w-full max-w-4xl gap-6 mb-8">
+          <Box
+            type="income"
+            label="Income"
+            className="border-2 border-green-500 text-green-500"
+          />
+          <Box
+            type="expense"
+            label="Expense"
+            className="border-2 border-red-500 text-red-500"
+          />
         </div>
 
         <div className="flex flex-col space-y-2">
@@ -160,7 +173,7 @@ const CreateRecurringTransactionsForm = ({
             <Label htmlFor="frequency">Frequenz</Label>
             <Select
               value={watch("frequency")}
-              onValueChange={(value) => setValue("frequency", value)}
+              onValueChange={(value) => setValue("frequency", value as any)}
             >
               <SelectTrigger className="w-full">
                 <SelectValue placeholder="Select frequency" />
@@ -229,7 +242,7 @@ const CreateRecurringTransactionsForm = ({
           <Input id="description" {...register("description")} />
         </div>
 
-        <Button type="submit" className="w-1/3 py-4 text-lg">
+        <Button type="submit" className="w-1/2 py-4 text-lg">
           Wiederkehrende Transaktion speichern
         </Button>
       </form>
