@@ -11,7 +11,7 @@ const formatCurrency = (value: number) =>
     minimumFractionDigits: 2,
   }).format(value);
 
-const SavingGoalCard = ({ goal, progress , setGoals}: { goal: SavingGoalCardType , progress : number, setGoals : any}) => {
+const SavingGoalCard = ({ goal, progress}: { goal: SavingGoalCardType , progress : number}) => {
 
 
 
