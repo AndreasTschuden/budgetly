@@ -1,0 +1,50 @@
+"use server"
+
+import { prisma } from "@/lib/prisma"
+import { auth } from "@/lib/auth"
+import { headers } from "next/headers"
+import { RecurringTransactionFormValues } from "@/lib/zod"
+
+export async function createRecurringTransaction(data: RecurringTransactionFormValues) {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  })
+
+  if (!session) {
+    throw new Error("no user logged in")
+  }
+
+  const category = await prisma.categories.findFirst({
+    where: { name: data.category },
+  })
+
+  if (!category) {
+    throw new Error("the chosen category does not exist")
+  }
+
+  const startDate = new Date(data.startDate)
+  const endDate = data.endDate ? new Date(data.endDate) : null
+
+  const recurring = await prisma.recurring_transactions.create({
+    data: {
+      id: crypto.randomUUID(),
+      users_id: session.user.id,
+      categories_id: category.id,
+      amount: data.amount,
+      transaction_type: data.type,
+      description: data.description || null,
+      frequency: data.frequency,
+      interval: data.interval,
+      start_date: startDate,
+      end_date: endDate,
+      next_run_date: startDate,
+      is_active: true,
+      created_at: new Date(),
+      updated_at: new Date(),
+    },
+  })
+
+  if (!recurring) {
+    throw new Error("Failed creating recurring transaction")
+  }
+}

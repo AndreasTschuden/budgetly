@@ -52,7 +52,7 @@ export async function AppSidebar({
         <SidebarSeparator className="mx-0" />
         <div className="p-2 flex flex-col gap-1">
           <Link
-            href="/dashboard/create-monthly-fixed-cost"
+            href="/dashboard/create-recurring-transactions"
             className="flex items-center gap-2 p-2 text-sm rounded-md hover:bg-gray-100 active:bg-gray-200 transition-colors"
           >
             <Banknote />
