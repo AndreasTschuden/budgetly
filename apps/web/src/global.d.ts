@@ -44,3 +44,14 @@ type SavingGoalCardType = {
   completedAt: string | null;
 };
 
+type RecurringTransactionCardType = {
+  id: string;
+  amount: number;
+  transactionType: string;
+  frequency: string;
+  interval: number;
+  nextRunDate: string;
+  description: string | null;
+  category: string;
+  isActive: boolean;
+};
