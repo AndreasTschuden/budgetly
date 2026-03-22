@@ -23,8 +23,8 @@ const Dashboard = async () => {
           <IncomeVsExpenseDoughnut data={doughnutData} />
         </div>
       </div>
-      <div className="flex">
-        <section className="flex flex-col gap-4 w-2/3">
+      <div>
+        <section className="flex flex-col gap-4">
           <div className="flex flex-col gap-1">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500">
               Sparziele
@@ -35,7 +35,7 @@ const Dashboard = async () => {
           </div>
 
           {hasGoals ? (
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
               {savingGoals.map((goal) => {
                 const progress =
                   goal.targetAmount === 0
@@ -57,8 +57,19 @@ const Dashboard = async () => {
             </p>
           )}
         </section>
-        <div className="w-1/3">Monthly Fixed costs</div>
-      </div>
+         <section className="flex flex-col gap-4 mt-18">
+          <div className="flex flex-col gap-1">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500">
+              Monatlich fixe Kosten
+            </p>
+            <h2 className="text-2xl font-semibold">
+              {hasGoals ? "Deine monatlich fixe Kosten" : "Noch keine monatlich fixe Kosten"}
+            </h2>
+          </div>
+
+          {/* Output */}
+        </section>
+        </div>
     </div>
   );
 };

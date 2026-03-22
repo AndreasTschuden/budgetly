@@ -31,7 +31,7 @@ export function ExpenseVSIncomeChart({ data }: { data: ExpenseVsIncomeChartData 
   };
 
   return (
-    <div className="h-full w-full rounded-2xl bg-gray-50 p-4 sm:p-6 lg:p-8">
+    <div className="h-full w-full rounded-2xl border border-gray-200/80 bg-white/60 p-4 shadow-sm p-4 sm:p-6 lg:p-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-lg font-semibold">Income vs Expense</h2>
         <p className="text-sm font-light">Last 15 days</p>

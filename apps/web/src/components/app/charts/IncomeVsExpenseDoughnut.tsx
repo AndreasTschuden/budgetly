@@ -23,7 +23,7 @@ export function IncomeVsExpenseDoughnut({ data }: { data: IncomeVsExpenseDoughnu
   };
 
   return (
-    <div className="flex h-full w-full flex-col rounded-2xl bg-gray-50 p-4 sm:p-6 lg:p-8">
+    <div className="flex h-full w-full flex-col rounded-2xl border border-gray-200/80 bg-white/60 shadow-sm p-4 sm:p-6 lg:p-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-lg font-semibold">Expenses </h2>
         <p className="text-sm font-light">Letzte 30 Tage</p>
