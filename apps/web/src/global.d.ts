@@ -35,4 +35,12 @@ type CreateTransactionDataType = {
   type : string
 }
 
+type SavingGoalCardType = {
+  id: string;
+  name: string;
+  description: string | null;
+  targetAmount: number;
+  currentAmount: number;
+  completedAt: string | null;
+};
 
