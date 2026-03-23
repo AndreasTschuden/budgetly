@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Signup - Budgetly",
-  description: "Signup to your Budgetly account",
+  title: "Sign Up — Budgetly",
+  description: "Create a new Budgetly account",
 };
 
 export default function RootLayout({
