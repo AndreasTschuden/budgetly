@@ -1,6 +1,6 @@
 "use client";
 
-import { signUpAction } from "@/app/actions/auth";
+import { signUpAction } from "@/actions/auth";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { SignUpFormData } from "@/lib/zod";
@@ -93,7 +93,7 @@ export function Signup() {
       )}
 
       {/* First + Last Name */}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field>
           <FieldLabel htmlFor="firstname">First Name</FieldLabel>
           <Input

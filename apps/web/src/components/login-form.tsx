@@ -5,7 +5,6 @@ import {
   FieldDescription,
   FieldGroup,
   FieldLabel,
-  FieldSeparator,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
@@ -47,7 +46,7 @@ export function LoginForm({
         <Separator className="" />
         <Field>
           <FieldDescription className="text-center">
-            Don't have an account?{" "}
+            Don&apos;t have an account?{" "}
             <a href="#" className="underline underline-offset-4">
               Sign up
             </a>

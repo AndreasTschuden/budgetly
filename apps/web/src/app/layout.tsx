@@ -14,7 +14,7 @@ const inter = Inter({
 
 export const metadata = {
   title: "Budgetly",
-  description: "A nice app for managing your budget",
+  description: "Manage your personal finances.",
 };
 
 export default function RootLayout({

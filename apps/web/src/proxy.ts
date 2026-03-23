@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
+import { headers } from "next/headers";
 
 const PUBLIC_ROUTES = [
   "/auth/signin",
@@ -24,8 +25,8 @@ export async function proxy(request: NextRequest) {
   }
 
   const session = await auth.api.getSession({
-    headers: request.headers,
-  });
+    headers: await headers() // some endpoints might require headers
+  })
 
   if (!session) {
     const url = request.nextUrl.clone();
