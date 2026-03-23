@@ -1,6 +1,7 @@
 "use client";
 
 import { useForm } from "react-hook-form";
+import { useState } from "react"
 import { transactionSchema } from "@/lib/zod";
 import { createTransaction } from "@/actions/create-transaction"
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -24,12 +25,13 @@ const CreateTransactionForm = ({
 }: {
   categories: CategoriesFetchType;
 }) => {
-
+    const [error, setError] = useState<string>("");
   const {
     register,
     handleSubmit,
     setValue,
     watch,
+    reset,
     formState: { errors },
   } = useForm<TransactionFormValues>({
     resolver: zodResolver(transactionSchema),
@@ -43,11 +45,17 @@ const CreateTransactionForm = ({
   });
 
   const onSubmit = async (data: TransactionFormValues) => {
-    try{
-      await createTransaction(data)
-    }catch(e){
-      console.log(e)
-    }
+
+     try {
+          await createTransaction(data);
+          reset();
+        } catch (err) {
+          const message =
+            err instanceof Error
+              ? err.message
+              : "Fehler beim Anlegen des Sparziels";
+          setError(message);
+        }
   };
 
   const selectedType = watch("type")
@@ -192,6 +200,8 @@ const CreateTransactionForm = ({
             <Input id="description" type="text" {...register("description")} />
           </div>
 
+           {error && <p className="text-sm text-destructive">{error}</p>}
+           
           <Button type="submit" className="w-full py-4 text-base sm:w-auto sm:min-w-44 sm:text-lg">
             {selectedType === "expense" ? (
               <BanknoteArrowDown height={30} />

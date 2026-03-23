@@ -25,6 +25,10 @@ export async function getRecurringTransactions() {
     },
   });
 
+   if(!recurring){
+    throw new Error("Error fetching data from the Database")
+  }
+
   return recurring.map((entry) => ({
     id: entry.id,
     amount: entry.amount.toNumber(),

@@ -1,4 +1,3 @@
-import React from "react";
 import { ExpenseVSIncomeChart } from "@/components/app/charts/ExpenseVSIncomeChart";
 import { IncomeVsExpenseDoughnut } from "@/components/app/charts/IncomeVsExpenseDoughnut";
 import { getBarChartData, getExpenseByCategoryData } from "@/actions/chart";
@@ -27,12 +26,14 @@ const formatDate = (value: string) =>
   }).format(new Date(value));
 
 const Dashboard = async () => {
-  const lineChartData = await getBarChartData();
-  const doughnutData = await getExpenseByCategoryData();
-  const savingGoals = await getSavingGoals();
-  const hasGoals = savingGoals.length > 0;
-  const recurringTransactions = await getRecurringTransactions();
-  const hasRecurring = recurringTransactions.length > 0;
+
+    const lineChartData = await getBarChartData();
+    const doughnutData = await getExpenseByCategoryData();
+    const savingGoals = await getSavingGoals();
+    const hasGoals = savingGoals.length > 0;
+    const recurringTransactions = await getRecurringTransactions();
+    const hasRecurring = recurringTransactions.length > 0;
+
 
   return (
     <div className="flex flex-col gap-8">
