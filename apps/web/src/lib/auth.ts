@@ -1,13 +1,13 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import "dotenv/config";
-
 import { hashPassword, verifyPassword } from "./password";
 import EmailVerify from "@/components/app/emails/EmailVerify";
 import EmailPasswordReset from "@/components/app/emails/EmailPasswordReset";
 import { Resend } from "resend";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../generated/prisma/client";
+import { nextCookies } from "better-auth/next-js";
 
 const connectionString = `${process.env.DATABASE_URL}`;
 const adapter = new PrismaPg({ connectionString });
@@ -88,5 +88,5 @@ export const auth = betterAuth({
       },
     },
   },
-  plugins: [],
+  plugins: [nextCookies()],
 });
