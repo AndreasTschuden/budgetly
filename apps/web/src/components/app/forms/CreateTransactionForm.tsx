@@ -1,8 +1,6 @@
 "use client";
 
 import { useForm } from "react-hook-form";
-import * as z from "zod";
-import { useState } from "react";
 import { transactionSchema } from "@/lib/zod";
 import { createTransaction } from "@/actions/create-transaction"
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -26,7 +24,6 @@ const CreateTransactionForm = ({
 }: {
   categories: CategoriesFetchType;
 }) => {
-  const [error, setError] = useState<string>("");
 
   const {
     register,
@@ -49,12 +46,12 @@ const CreateTransactionForm = ({
     try{
       await createTransaction(data)
     }catch(e){
-
+      console.log(e)
     }
   };
 
-  const selectedType = watch("type");
-
+  const selectedType = watch("type")
+  
   const Box = ({
     type,
     label,
