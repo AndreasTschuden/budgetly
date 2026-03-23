@@ -37,6 +37,11 @@ export const auth = betterAuth({
       verify: verifyPassword,
     },
   },
+  rateLimit: {
+        enabled: true,
+        window: 10,
+        max: 100,
+  },
   emailVerification: {
     sendVerificationEmail: async ({ user, url }) => {
       console.log("Sending verification email to", user.email);
