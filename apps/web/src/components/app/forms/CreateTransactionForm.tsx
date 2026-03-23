@@ -66,9 +66,9 @@ const CreateTransactionForm = ({
   }) => (
     <div
       onClick={() => setValue("type", type)}
-      className={`flex-1 cursor-pointer p-10 flex items-center justify-center rounded-lg font-bold text-xl transition-transform transform ${
+      className={`flex-1 cursor-pointer rounded-lg p-5 text-center text-base font-bold transition-transform transform sm:p-8 sm:text-lg lg:p-10 lg:text-xl ${
         selectedType === type ? "scale-105 shadow-lg" : "opacity-30"
-      } ${className}`}
+      } flex items-center justify-center ${className}`}
     >
       {label}
     </div>
@@ -81,9 +81,9 @@ const CreateTransactionForm = ({
         Erstelle einen neue Transaktion um deinen Ein- und Audgaben im Blick zu
         behalten
       </p>
-      <div className="w-full min-h-screen flex flex-col">
+      <div className="flex w-full flex-col">
         {/* Income/Expense Auswahl */}
-        <div className="flex w-full max-w-4xl gap-6 mb-8">
+        <div className="mb-8 grid w-full max-w-4xl grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
           <Box
             type="income"
             label="Income"
@@ -99,7 +99,7 @@ const CreateTransactionForm = ({
         {/* Formular */}
         <form
           onSubmit={handleSubmit(onSubmit)}
-          className="w-full max-w-4xl flex flex-col gap-6"
+          className="flex w-full max-w-4xl flex-col gap-6"
         >
           {/* Amount */}
           <div className="flex flex-col space-y-2">
@@ -159,7 +159,7 @@ const CreateTransactionForm = ({
           {/* Date */}
           <div className="flex flex-col space-y-2">
             <Label htmlFor="date">Datum</Label>
-            <div className="flex gap-2">
+            <div className="flex flex-col gap-2 sm:flex-row">
               <Input
                 id="date"
                 type="date"
@@ -168,6 +168,8 @@ const CreateTransactionForm = ({
               />
               <Button
                 variant="outline"
+                type="button"
+                className="w-full sm:w-auto"
                 onClick={() => {
                   const today = new Date();
                   const yyyy = today.getFullYear();
@@ -193,7 +195,7 @@ const CreateTransactionForm = ({
             <Input id="description" type="text" {...register("description")} />
           </div>
 
-          <Button type="submit" className="w-1/4 py-4 text-lg">
+          <Button type="submit" className="w-full py-4 text-base sm:w-auto sm:min-w-44 sm:text-lg">
             {selectedType === "expense" ? (
               <BanknoteArrowDown height={30} />
             ) : (

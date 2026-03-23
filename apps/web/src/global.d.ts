@@ -35,4 +35,23 @@ type CreateTransactionDataType = {
   type : string
 }
 
+type SavingGoalCardType = {
+  id: string;
+  name: string;
+  description: string | null;
+  targetAmount: number;
+  currentAmount: number;
+  completedAt: string | null;
+};
 
+type RecurringTransactionCardType = {
+  id: string;
+  amount: number;
+  transactionType: string;
+  frequency: string;
+  interval: number;
+  nextRunDate: string;
+  description: string | null;
+  category: string;
+  isActive: boolean;
+};
