@@ -21,6 +21,10 @@ export async function getSavingGoals(): Promise<SavingGoalCardType[]> {
       created_at: "desc",
     },
   });
+  
+   if(!goals){
+    throw new Error("Error fetching data from the Database")
+  }
 
   return goals.map((goal) => ({
     id: goal.id,
@@ -40,6 +44,8 @@ export async function deleteSavingGoal(savingGoalId : string) {
     }
   })
 
-  console.log(success)
+   if(!success){
+    throw new Error("Error fetching data from the Database")
+  }
 
 }

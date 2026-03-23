@@ -3,7 +3,7 @@
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
-import { TransactionFormValues } from "@/lib/zod"
+import { TransactionFormValues, transactionSchema} from "@/lib/zod"
 
 
 export async function getCategories() {
@@ -26,6 +26,12 @@ export async function getCategories() {
 }
 
 export async function createTransaction(data: TransactionFormValues) {
+    const result = transactionSchema.safeParse(data);
+    
+    if (!result.success) {
+      throw new Error(result.error.message);
+    }
+
   const { amount, category, date, description, type } = data;
 
     const catResult = await prisma.categories.findFirst({

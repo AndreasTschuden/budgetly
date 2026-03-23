@@ -12,7 +12,7 @@ export default async function Home() {
     headers: await headers(),
   });
 
-  let user = await prisma.users.findFirst({
+  const user = await prisma.users.findFirst({
     where: {
       id : session?.user.id
     }
