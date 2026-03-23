@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
 import { FieldSeparator, Field } from "@/components/ui/field";
 import { Button } from "@/components/ui/button";
@@ -40,7 +39,7 @@ const GoogleSignIn = () => {
       console.log("ReCAPTCHA verification succeeded with score:", result);
     }
 
-    const data = await authClient.signIn.social({
+    await authClient.signIn.social({
       provider: "google",
     });
   };
