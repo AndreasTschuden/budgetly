@@ -92,7 +92,7 @@ export const recurringTransactionSchema = z
       .positive("Betrag muss größer als 0 sein"),
     frequency: z.enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"]),
     interval: z
-      .number({ invalid_type_error: "Interval muss eine Zahl sein" })
+      .number("Interval muss eine Zahl sein")
       .int("Interval muss eine ganze Zahl sein")
       .positive("Interval muss mindestens 1 sein"),
     startDate: z.string().min(1, "Startdatum ist erforderlich"),

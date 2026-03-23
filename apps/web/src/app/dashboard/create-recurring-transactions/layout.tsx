@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Create Monthly Fixed Cost — Budgetly",
-  description: "Add a recurring monthly fixed cost",
+  title: "Create recurring transaction — Budgetly",
+  description: "Add a recurring transaction",
 };
 
 export default function RootLayout({
