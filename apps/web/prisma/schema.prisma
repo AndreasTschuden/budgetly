@@ -81,6 +81,7 @@ model users {
   audit_logs   audit_logs[]
   saving_goals saving_goals[]
   transactions transactions[]
+  recurring_transactions recurring_transactions[]
   user_roles   user_roles[]
   user      User    @relation(fields: [id], references: [id], onDelete: Cascade)
 }
@@ -103,6 +104,7 @@ model categories {
   type         String
   created_at   DateTime
   transactions transactions[]
+  recurring_transactions recurring_transactions[]
 }
 
 model roles {
@@ -138,6 +140,32 @@ model transactions {
   updated_at       DateTime
   categories       categories @relation(fields: [categories_id], references: [id])
   users            users      @relation(fields: [users_id], references: [id], onDelete: Cascade)
+}
+
+model recurring_transactions {
+  id                String     @id
+  users_id          String
+  categories_id     Int
+  amount            Decimal    @db.Decimal(1000, 2)
+  transaction_type  String
+  description       String?
+  frequency         Frequency
+  interval          Int        @default(1)
+  start_date        DateTime
+  end_date          DateTime?
+  next_run_date     DateTime
+  is_active         Boolean    @default(true)
+  created_at        DateTime   @default(now())
+  updated_at        DateTime   @updatedAt
+  categories        categories @relation(fields: [categories_id], references: [id])
+  users             users      @relation(fields: [users_id], references: [id], onDelete: Cascade)
+}
+
+enum Frequency {
+  DAILY
+  WEEKLY
+  MONTHLY
+  YEARLY
 }
 
 model user_roles {

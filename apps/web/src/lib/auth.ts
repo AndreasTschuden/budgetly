@@ -1,18 +1,18 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import "dotenv/config";
-import { PrismaPg } from "@prisma/adapter-pg";
-import { PrismaClient } from "@/generated/prisma/client";
-import { nextCookies } from "better-auth/next-js";
+
 import { hashPassword, verifyPassword } from "./password";
 import EmailVerify from "@/components/app/emails/EmailVerify";
 import EmailPasswordReset from "@/components/app/emails/EmailPasswordReset";
 import { Resend } from "resend";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaClient } from "../generated/prisma/client";
 
 const connectionString = `${process.env.DATABASE_URL}`;
-
 const adapter = new PrismaPg({ connectionString });
 const prisma = new PrismaClient({ adapter });
+export { prisma };
 
 const resend = new Resend(process.env.RESEND_API_KEY!);
 
@@ -25,7 +25,7 @@ export const auth = betterAuth({
     enabled: true,
     requireEmailVerification: true,
     sendResetPassword: async ({ user, url }) => {
-      const result = await resend.emails.send({
+      await resend.emails.send({
         from: process.env.RESEND_FROM_EMAIL!,
         to: `${user.email}`,
         subject: "Reset your Password",
@@ -36,6 +36,11 @@ export const auth = betterAuth({
       hash: hashPassword,
       verify: verifyPassword,
     },
+  },
+  rateLimit: {
+        enabled: true,
+        window: 10,
+        max: 100,
   },
   emailVerification: {
     sendVerificationEmail: async ({ user, url }) => {
@@ -83,5 +88,5 @@ export const auth = betterAuth({
       },
     },
   },
-  plugins: [nextCookies()],
+  plugins: [],
 });

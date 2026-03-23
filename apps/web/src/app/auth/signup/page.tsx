@@ -1,7 +1,6 @@
 import React from "react";
 import { Signup } from "@/components/app/forms/SignupForm";
 import { FieldGroup, Field, FieldDescription } from "@/components/ui/field";
-import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
 const SignupPage = () => {
