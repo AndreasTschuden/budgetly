@@ -57,7 +57,7 @@ const ForgotPasswordForm = () => {
 
     const { email } = formData;
 
-    const { data, error } = await authClient.requestPasswordReset({
+    const { error } = await authClient.requestPasswordReset({
       email: email,
       redirectTo: `${process.env.NEXT_PUBLIC_URL}/auth/reset-password`,
     });

@@ -26,6 +26,8 @@ const frequencyOptions = [
   { value: "YEARLY", label: "Jährlich" },
 ];
 
+type Frequency = RecurringTransactionFormValues["frequency"]
+
 const CreateRecurringTransactionsForm = ({
   categories,
 }: {
@@ -53,7 +55,6 @@ const CreateRecurringTransactionsForm = ({
       description: "",
     },
   });
-
   const selectedType = watch("type");
 
   const onSubmit = async (data: RecurringTransactionFormValues) => {
@@ -181,7 +182,7 @@ const CreateRecurringTransactionsForm = ({
               <Label htmlFor="frequency">Frequenz</Label>
               <Select
                 value={watch("frequency")}
-                onValueChange={(value) => setValue("frequency", value as any)}
+                onValueChange={(value : Frequency) => setValue("frequency", value)}
               >
                 <SelectTrigger className="w-full">
                   <SelectValue placeholder="Frequenz wählen" />

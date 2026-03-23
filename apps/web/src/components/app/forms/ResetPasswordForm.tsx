@@ -20,6 +20,17 @@ const ResetPasswordForm = () => {
   const { executeRecaptcha } = useGoogleReCaptcha();
   const searchParams = useSearchParams();
   const ResetToken = searchParams.get("token");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [send, setSend] = useState(false);
+    const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<ResetPasswordType>({
+    resolver: zodResolver(resetPassword),
+  });
+
 
   if (!ResetToken) {
     return (
@@ -38,10 +49,6 @@ const ResetPasswordForm = () => {
       </div>
     );
   }
-
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [send, setSend] = useState(false);
 
   const onSubmit = async (formData: ResetPasswordType) => {
     setLoading(true);
@@ -84,7 +91,7 @@ const ResetPasswordForm = () => {
       setLoading(false);
       return;
     }
-    const { data, error } = await authClient.resetPassword({
+    const { error } = await authClient.resetPassword({
       newPassword: password,
       token: ResetToken,
     });
@@ -98,14 +105,6 @@ const ResetPasswordForm = () => {
 
     setSend(true);
   };
-
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<ResetPasswordType>({
-    resolver: zodResolver(resetPassword),
-  });
 
   if (send) {
     return (

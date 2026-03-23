@@ -3,9 +3,17 @@
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
-import { SavingGoalFormValues } from "@/lib/zod";
+import { SavingGoalFormValues , savingGoalSchema} from "@/lib/zod";
 
 export async function createSavingGoal(data: SavingGoalFormValues) {
+
+  const result = savingGoalSchema.safeParse(data);
+  
+  if (!result.success) {
+    throw new Error(result.error.message);
+  }
+
+
   const session = await auth.api.getSession({
     headers: await headers(),
   });

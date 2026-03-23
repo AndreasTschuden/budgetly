@@ -5,6 +5,7 @@ import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 
 export async function getBarChartData() {
+
   const session = await auth.api.getSession({
     headers: await headers(),
   });
@@ -18,6 +19,10 @@ export async function getBarChartData() {
       users_id: session.user.id,
     },
   });
+
+  if(!transactions){
+    throw new Error("Error fetching data from the Database")
+  }
 
   // letzte 15 Tage Labels
   const days = Array.from({ length: 15 }, (_, i) => {
@@ -103,6 +108,10 @@ export async function getExpenseByCategoryData() {
       categories: true,
     },
   });
+
+   if(!transactions){
+    throw new Error("Error fetching data from the Database")
+  }
 
   const expensesByCategory: Record<string, number> = {};
 
