@@ -19,8 +19,8 @@ export function DashboardBreadcrumbs() {
   const segments = pathname?.split("/").filter(Boolean) || [];
 
   return (
-    <Breadcrumb>
-      <BreadcrumbList className="flex items-center space-x-1 text-gray-600">
+    <Breadcrumb className="min-w-0 flex-1">
+      <BreadcrumbList className="min-w-0 flex-nowrap items-center overflow-x-auto whitespace-nowrap text-gray-600">
 
         {/* Dynamische Segmente */}
         {segments.map((segment, index) => {
