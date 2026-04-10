@@ -31,14 +31,17 @@ const router = useRouter();
           <button
             type="button"
             className="rounded-full border border-sky-300 bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-500 shadow-sm transition hover:bg-sky-100"
+            onClick={() => {
+              router.push(`/dashboard/edit-saving-goal/${goal.id}`);
+            }}
           >
             Edit
           </button>
           <button
             type="button"
             className="rounded-full border border-red-300 bg-red-50 px-3 py-1 text-xs font-semibold text-red-500 shadow-sm transition hover:bg-red-100"
-            onClick={() => {
-                deleteSavingGoal(goal.id)
+            onClick={async () => {
+                await deleteSavingGoal(goal.id)
                 router.refresh();
             }}
           >
