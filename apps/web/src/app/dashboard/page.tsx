@@ -120,7 +120,7 @@ const Dashboard = async () => {
                   </p>
                   <div className="flex items-center justify-between text-sm font-semibold text-slate-700">
                     <span>{formatCurrency(entry.amount)}</span>
-                    <span className={`uppercase tracking-[0.3em] text-xs text-gray-500 ${entry.transactionType === "income" ? "text-green-500" : "text-red-500"}`}>
+                    <span className={`uppercase tracking-[0.3em] text-xs text-gray-500 ${entry.transactionType === "INCOME" ? "text-green-500" : "text-red-500"}`}>
                       {entry.transactionType}
                     </span>
                   </div>

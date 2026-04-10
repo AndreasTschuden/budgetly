@@ -10,10 +10,10 @@ export async function getCategories() {
   const result = await prisma.categories.findMany();
 
   const incomeCategories = result.filter(
-    (category) => category.type === "income",
+    (category) => category.type === "INCOME",
   );
   const expenseCategories = result.filter(
-    (category) => category.type === "expense",
+    (category) => category.type === "EXPENSE",
   );
 
   const inCategories = incomeCategories.map((category) => category.name);
