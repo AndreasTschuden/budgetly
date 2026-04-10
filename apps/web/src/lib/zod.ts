@@ -74,7 +74,7 @@ export const resetPassword = z
 
 
 export const transactionSchema = z.object({
-  type: z.enum(["income", "expense"]),
+  type: z.enum(["INCOME", "EXPENSE"]),
   amount: z
     .number("Betrag muss eine Zahl sein")
     .positive("Betrag muss größer als 0 sein"),
@@ -85,7 +85,7 @@ export const transactionSchema = z.object({
 
 export const recurringTransactionSchema = z
   .object({
-    type: z.enum(["income", "expense"]),
+    type: z.enum(["INCOME", "EXPENSE"]),
     category: z.string().min(1, "Kategorie ist erforderlich"),
     amount: z
       .number("Betrag muss eine Zahl sein")

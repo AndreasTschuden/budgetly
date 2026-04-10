@@ -54,7 +54,7 @@ export async function getBarChartData() {
 
     const amount = Number(t.amount);
 
-    if (t.transaction_type === "income") {
+    if (t.transaction_type === "INCOME") {
       incomeMap[key] += amount;
     } else {
       expenseMap[key] += amount;
@@ -68,13 +68,13 @@ export async function getBarChartData() {
     labels,
     datasets: [
       {
-        label: "Income",
+        label: "INCOME",
         data: incomeData,
         borderColor: "rgba(34,197,94,1)",
         backgroundColor: "rgba(34,197,94,0.5)",
       },
       {
-        label: "Expense",
+        label: "EXPENSE",
         data: expenseData,
         borderColor: "rgba(239,68,68,1)",
         backgroundColor: "rgba(239,68,68,0.5)",
@@ -99,7 +99,7 @@ export async function getExpenseByCategoryData() {
   const transactions = await prisma.transactions.findMany({
     where: {
       users_id : session.user.id,
-      transaction_type: "expense",
+      transaction_type: "EXPENSE",
       transaction_date: {
         gte: last30Days,
       },

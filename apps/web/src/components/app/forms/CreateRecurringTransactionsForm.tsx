@@ -45,7 +45,7 @@ const CreateRecurringTransactionsForm = ({
   } = useForm<RecurringTransactionFormValues>({
     resolver: zodResolver(recurringTransactionSchema),
     defaultValues: {
-      type: "expense",
+      type: "EXPENSE",
       category: "",
       amount: 0,
       frequency: "MONTHLY",
@@ -85,7 +85,7 @@ const CreateRecurringTransactionsForm = ({
     label,
     className,
   }: {
-    type: "income" | "expense";
+    type: "INCOME" | "EXPENSE";
     label: string;
     className: string;
   }) => (
@@ -110,13 +110,13 @@ const CreateRecurringTransactionsForm = ({
       <div className="w-full min-h-screen flex flex-col">
         <div className="flex w-full max-w-4xl gap-6 mb-8">
           <Box
-            type="income"
-            label="Income"
+            type="INCOME"
+            label="INCOME"
             className="border-2 border-green-500 text-green-500"
           />
           <Box
-            type="expense"
-            label="Expense"
+            type="EXPENSE"
+            label="EXPENSE"
             className="border-2 border-red-500 text-red-500"
           />
         </div>
@@ -160,7 +160,7 @@ const CreateRecurringTransactionsForm = ({
                 <SelectValue placeholder="Wähle eine Kategorie" />
               </SelectTrigger>
               <SelectContent>
-                {(selectedType === "expense"
+                {(selectedType === "EXPENSE"
                   ? categories.expenseCategories
                   : categories.incomeCategories
                 ).map((cat) => (
