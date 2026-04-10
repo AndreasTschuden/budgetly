@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma"
 import { auth } from "@/lib/auth"
 import { headers } from "next/headers"
 import { RecurringTransactionFormValues , recurringTransactionSchema} from "@/lib/zod"
+import { revalidatePath } from "next/cache"
 
 export async function createRecurringTransaction(data: RecurringTransactionFormValues) {
   
@@ -55,4 +56,57 @@ export async function createRecurringTransaction(data: RecurringTransactionFormV
   if (!recurring) {
     throw new Error("Failed creating recurring transaction")
   }
+}
+
+export async function deleteRecurringTransaction(recurringTransactionId: string) {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  })
+
+  if (!session) {
+    throw new Error("no user logged in")
+  }
+
+  const result = await prisma.recurring_transactions.deleteMany({
+    where: {
+      id: recurringTransactionId,
+      users_id: session.user.id,
+    },
+  })
+
+  if (result.count === 0) {
+    throw new Error("Recurring transaction not found")
+  }
+
+  revalidatePath("/dashboard")
+}
+
+export async function setRecurringTransactionActiveState(
+  recurringTransactionId: string,
+  isActive: boolean,
+) {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  })
+
+  if (!session) {
+    throw new Error("no user logged in")
+  }
+
+  const result = await prisma.recurring_transactions.updateMany({
+    where: {
+      id: recurringTransactionId,
+      users_id: session.user.id,
+    },
+    data: {
+      is_active: isActive,
+      updated_at: new Date(),
+    },
+  })
+
+  if (result.count === 0) {
+    throw new Error("Recurring transaction not found")
+  }
+
+  revalidatePath("/dashboard")
 }
