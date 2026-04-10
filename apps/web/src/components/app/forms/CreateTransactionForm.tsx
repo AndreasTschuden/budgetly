@@ -36,7 +36,7 @@ const CreateTransactionForm = ({
   } = useForm<TransactionFormValues>({
     resolver: zodResolver(transactionSchema),
     defaultValues: {
-      type: "income",
+      type: "INCOME",
       amount: 0,
       category: "",
       date: "",
@@ -65,7 +65,7 @@ const CreateTransactionForm = ({
     label,
     className,
   }: {
-    type: "income" | "expense";
+    type: "INCOME" | "EXPENSE";
     label: string;
     className: string;
   }) => (
@@ -90,13 +90,13 @@ const CreateTransactionForm = ({
         {/* Income/Expense Auswahl */}
         <div className="mb-8 grid w-full max-w-4xl grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
           <Box
-            type="income"
-            label="Income"
+            type="INCOME"
+            label="INCOME"
             className="border-2 border-green-500 text-green-500"
           />
           <Box
-            type="expense"
-            label="Expense"
+            type="EXPENSE"
+            label="EXPENSE"
             className="border-2 border-red-500 text-red-500"
           />
         </div>
@@ -141,7 +141,7 @@ const CreateTransactionForm = ({
                 <SelectValue placeholder="Select a Category" />
               </SelectTrigger>
               <SelectContent>
-                {selectedType === "expense"
+                {selectedType === "EXPENSE"
                   ? categories.expenseCategories.map((cat) => (
                       <SelectItem key={cat} value={cat}>
                         {cat}
@@ -203,7 +203,7 @@ const CreateTransactionForm = ({
            {error && <p className="text-sm text-destructive">{error}</p>}
            
           <Button type="submit" className="w-full py-4 text-base sm:w-auto sm:min-w-44 sm:text-lg">
-            {selectedType === "expense" ? (
+            {selectedType === "EXPENSE" ? (
               <BanknoteArrowDown height={30} />
             ) : (
               <BanknoteArrowUp />
