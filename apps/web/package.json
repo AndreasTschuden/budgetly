@@ -7,7 +7,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
+    "lint": "biome check .",
+    "lint:fix": "biome check . --write",
+    "format": "biome format . --write",
     "db:up": "docker compose -f src/db/docker-compose.yml up -d",
     "db:down": "docker compose -f src/db/docker-compose.yml down"
   },
@@ -42,6 +44,7 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.4.11",
     "@react-email/preview-server": "5.2.10",
     "@tailwindcss/postcss": "^4.2.2",
     "@types/node": "^20.19.37",
@@ -49,8 +52,6 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "autoprefixer": "^10.4.27",
-    "eslint": "^9.39.4",
-    "eslint-config-next": "16.1.5",
     "postcss": "^8.5.8",
     "prisma": "^7.5.0",
     "react-email": "5.2.10",
