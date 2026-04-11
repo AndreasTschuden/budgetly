@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import ResetPasswordForm from "@/components/app/forms/ResetPasswordForm";
 import { Field, FieldDescription, FieldGroup } from "@/components/ui/field";
 
@@ -11,7 +12,9 @@ const ResetPasswordPage = () => {
 					Enter your new password below
 				</p>
 			</div>
-			<ResetPasswordForm />
+			<Suspense fallback={null}>
+				<ResetPasswordForm />
+			</Suspense>
 			<Field>
 				<FieldDescription className="text-center flex gap-1 justify-center">
 					<Link
