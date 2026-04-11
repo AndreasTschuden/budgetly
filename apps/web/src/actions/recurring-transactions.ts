@@ -5,6 +5,7 @@ import { auth } from "@/lib/auth"
 import { headers } from "next/headers"
 import { RecurringTransactionFormValues , recurringTransactionSchema} from "@/lib/zod"
 import { revalidatePath } from "next/cache"
+import { redirect } from "next/navigation"
 
 export async function createRecurringTransaction(data: RecurringTransactionFormValues) {
   
@@ -56,6 +57,8 @@ export async function createRecurringTransaction(data: RecurringTransactionFormV
   if (!recurring) {
     throw new Error("Failed creating recurring transaction")
   }
+
+    redirect("/dashboard")
 }
 
 export async function deleteRecurringTransaction(recurringTransactionId: string) {

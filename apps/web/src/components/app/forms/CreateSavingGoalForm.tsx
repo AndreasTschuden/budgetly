@@ -133,7 +133,7 @@ const CreateSavingGoalForm = () => {
             )}
           </div>
 
-          <Button type="submit" className="w-1/3 py-4 text-lg">
+          <Button type="submit" className="w-full py-4 text-base sm:w-auto sm:min-w-44 sm:text-lg">
             Sparziel speichern
           </Button>
         </form>

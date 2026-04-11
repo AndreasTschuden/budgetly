@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { SavingGoalFormValues , savingGoalSchema} from "@/lib/zod";
+import { redirect } from "next/navigation";
 
 export async function createSavingGoal(data: SavingGoalFormValues) {
 
@@ -38,4 +39,6 @@ export async function createSavingGoal(data: SavingGoalFormValues) {
   if (!savingGoal) {
     throw new Error("Failed creating saving goal");
   }
+
+  redirect("/dashboard")
 }

@@ -140,6 +140,27 @@ export function Signin() {
           {loading ? "Logging in..." : "Log In"}
         </Button>
       </Field>
+            <p className="text-xs text-gray-500 mt-2 text-center">
+          This site is protected by reCAPTCHA and the{" "}
+          <a
+            href="https://policies.google.com/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline"
+          >
+            Google Privacy Policy
+          </a>{" "}
+          and{" "}
+          <a
+            href="https://policies.google.com/terms"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline"
+          >
+            Terms of Service
+          </a>{" "}
+          apply.
+        </p>
     </form>
   );
 }

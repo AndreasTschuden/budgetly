@@ -15,10 +15,9 @@ const Login = () => {
           Enter your email below to login to your account
         </p>
       </div>
-
       <Signin />
       <GoogleSignIn />
-
+      
       <Field>
         <FieldDescription className="text-center flex gap-1 justify-center">
           Don&apos;t have an account?

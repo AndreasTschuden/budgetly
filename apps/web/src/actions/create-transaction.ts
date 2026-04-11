@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { TransactionFormValues, transactionSchema} from "@/lib/zod"
+import { redirect } from "next/navigation";
 
 
 export async function getCategories() {
@@ -71,4 +72,5 @@ export async function createTransaction(data: TransactionFormValues) {
       throw new Error("Failed creating transaction")
     }
 
+      redirect("/dashboard")
 }

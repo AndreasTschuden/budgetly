@@ -256,7 +256,7 @@ const CreateRecurringTransactionsForm = ({
             <Input id="description" {...register("description")} />
           </div>
 
-          <Button type="submit" className="w-2/4 py-4 text-lg">
+          <Button type="submit" className="w-full py-4 text-base sm:w-auto sm:min-w-44 sm:text-lg">
             Wiederkehrende Transaktion speichern
           </Button>
         </form>
