@@ -10,7 +10,6 @@ import {
 	Tailwind,
 	Text,
 } from "@react-email/components";
-import * as React from "react";
 
 const EmailVerification = ({ url, name }: { url: string; name: string }) => {
 	return (

@@ -95,7 +95,7 @@ const ResetPasswordForm = () => {
 			token: ResetToken,
 		});
 		if (error) {
-			setError("Failed to reset password. Please try again. " + error.message);
+			setError(`Failed to reset password. Please try again. ${error.message}`);
 			setLoading(false);
 			return;
 		} else {

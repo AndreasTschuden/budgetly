@@ -1,4 +1,3 @@
-import React from "react";
 import { getCategories } from "@/actions/create-transaction";
 import { CreateRecurringTransactionsForm } from "@/components/app/forms/CreateRecurringTransactionsForm";
 

@@ -1,5 +1,3 @@
-import React from "react";
-
 import { CreateSavingGoalForm } from "@/components/app/forms/CreateSavingGoalForm";
 
 const CreateSavingGoalPage = () => {

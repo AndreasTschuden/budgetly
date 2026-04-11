@@ -1,5 +1,4 @@
 import Link from "next/link";
-import React from "react";
 import { Signup } from "@/components/app/forms/SignupForm";
 import { Field, FieldDescription, FieldGroup } from "@/components/ui/field";
 

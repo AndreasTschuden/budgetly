@@ -23,7 +23,7 @@ export function DashboardBreadcrumbs() {
 			<BreadcrumbList className="min-w-0 flex-nowrap items-center overflow-x-auto whitespace-nowrap text-gray-600">
 				{/* Dynamische Segmente */}
 				{segments.map((segment, index) => {
-					const path = "/" + segments.slice(0, index + 1).join("/");
+					const path = `/${segments.slice(0, index + 1).join("/")}`;
 					const isLast = index === segments.length - 1;
 					const label = capitalize(
 						decodeURIComponent(segment.replace(/-/g, " ")),

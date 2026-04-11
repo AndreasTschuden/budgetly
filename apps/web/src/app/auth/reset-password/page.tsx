@@ -1,5 +1,4 @@
 import Link from "next/link";
-import React from "react";
 import ResetPasswordForm from "@/components/app/forms/ResetPasswordForm";
 import { Field, FieldDescription, FieldGroup } from "@/components/ui/field";
 
