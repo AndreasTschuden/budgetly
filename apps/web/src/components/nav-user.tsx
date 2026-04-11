@@ -77,22 +77,10 @@ export function NavUser({
 						</DropdownMenuLabel>
 						<DropdownMenuSeparator />
 						<DropdownMenuGroup>
-							<Link href="/dashboard/account">
-								<DropdownMenuItem>
-									<BadgeCheck />
-									Account
-								</DropdownMenuItem>
-							</Link>
 							<Link href="/dashboard">
 								<DropdownMenuItem>
 									<CreditCard />
 									Dashboard
-								</DropdownMenuItem>
-							</Link>
-							<Link href="/dashboard/notifications">
-								<DropdownMenuItem>
-									<Bell />
-									Notifications
 								</DropdownMenuItem>
 							</Link>
 						</DropdownMenuGroup>
