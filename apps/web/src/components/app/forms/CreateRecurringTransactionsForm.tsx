@@ -89,14 +89,15 @@ const CreateRecurringTransactionsForm = ({
 		label: string;
 		className: string;
 	}) => (
-		<div
+		<button
+			type="button"
 			onClick={() => setValue("type", type)}
 			className={`flex-1 cursor-pointer p-10 flex items-center justify-center rounded-lg font-bold text-xl transition-transform transform ${
 				selectedType === type ? "scale-105 shadow-lg" : "opacity-30"
 			} ${className}`}
 		>
 			{label}
-		</div>
+		</button>
 	);
 
 	return (

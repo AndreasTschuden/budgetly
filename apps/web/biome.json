@@ -6,6 +6,12 @@
 		"useIgnoreFile": true
 	},
 	"files": {
+		"includes": [
+			"**",
+			"!**/public/generated",
+			"!!**/components/ui",
+			"!**/src/app/globals.css"
+		],
 		"ignoreUnknown": false
 	},
 	"formatter": {

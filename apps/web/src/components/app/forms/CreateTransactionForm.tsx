@@ -65,14 +65,15 @@ const CreateTransactionForm = ({
 		label: string;
 		className: string;
 	}) => (
-		<div
+		<button
+			type="button"
 			onClick={() => setValue("type", type)}
 			className={`flex-1 cursor-pointer rounded-lg p-5 text-center text-base font-bold transition-transform transform sm:p-8 sm:text-lg lg:p-10 lg:text-xl ${
 				selectedType === type ? "scale-105 shadow-lg" : "opacity-30"
 			} flex items-center justify-center ${className}`}
 		>
 			{label}
-		</div>
+		</button>
 	);
 
 	return (
