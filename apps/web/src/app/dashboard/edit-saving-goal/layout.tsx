@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Edit Saving Goal — Budgetly",
-  description: "Edit an existing saving goal",
+	title: "Edit Saving Goal — Budgetly",
+	description: "Edit an existing saving goal",
 };
 
 export default function RootLayout({
-  children,
+	children,
 }: Readonly<{
-  children: React.ReactNode;
+	children: React.ReactNode;
 }>) {
-  return <>{children}</>;
+	return <>{children}</>;
 }
