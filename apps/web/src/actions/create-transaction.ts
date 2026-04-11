@@ -1,76 +1,74 @@
 "use server";
 
-import { prisma } from "@/lib/prisma";
-import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
-import { TransactionFormValues, transactionSchema} from "@/lib/zod"
 import { redirect } from "next/navigation";
-
+import { auth } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+import { type TransactionFormValues, transactionSchema } from "@/lib/zod";
 
 export async function getCategories() {
-  const result = await prisma.categories.findMany();
+	const result = await prisma.categories.findMany();
 
-  const incomeCategories = result.filter(
-    (category) => category.type === "INCOME",
-  );
-  const expenseCategories = result.filter(
-    (category) => category.type === "EXPENSE",
-  );
+	const incomeCategories = result.filter(
+		(category) => category.type === "INCOME",
+	);
+	const expenseCategories = result.filter(
+		(category) => category.type === "EXPENSE",
+	);
 
-  const inCategories = incomeCategories.map((category) => category.name);
-  const exCategories = expenseCategories.map((category) => category.name);
+	const inCategories = incomeCategories.map((category) => category.name);
+	const exCategories = expenseCategories.map((category) => category.name);
 
-  return {
-    incomeCategories: inCategories,
-    expenseCategories: exCategories,
-  } as CategoriesFetchType;
+	return {
+		incomeCategories: inCategories,
+		expenseCategories: exCategories,
+	} as CategoriesFetchType;
 }
 
 export async function createTransaction(data: TransactionFormValues) {
-    const result = transactionSchema.safeParse(data);
-    
-    if (!result.success) {
-      throw new Error(result.error.message);
-    }
+	const result = transactionSchema.safeParse(data);
 
-  const { amount, category, date, description, type } = data;
+	if (!result.success) {
+		throw new Error(result.error.message);
+	}
 
-    const catResult = await prisma.categories.findFirst({
-      where: {
-        name: category,
-      },
-    });
-  
-    if(!catResult){
-      throw new Error("the chosen category does not exist")
-    }
+	const { amount, category, date, description, type } = data;
 
-    const session = await auth.api.getSession({
-      headers: await headers() 
-    })
+	const catResult = await prisma.categories.findFirst({
+		where: {
+			name: category,
+		},
+	});
 
-    if(!session){
-      throw new Error("no user logged in")
-    }
+	if (!catResult) {
+		throw new Error("the chosen category does not exist");
+	}
 
+	const session = await auth.api.getSession({
+		headers: await headers(),
+	});
 
-    const transResult = await prisma.transactions.create({
-      data: {
-        id : crypto.randomUUID(),
-        users_id : session.user.id,
-        categories_id : catResult.id,
-        amount,
-        transaction_type : type,
-        description : description || null,
-        transaction_date : new Date(date),
-        created_at : new Date(),
-        updated_at : new Date()
-      }
-    })
-    
-    if(!transResult){
-      throw new Error("Failed creating transaction")
-    }
+	if (!session) {
+		throw new Error("no user logged in");
+	}
 
-      redirect("/dashboard")
+	const transResult = await prisma.transactions.create({
+		data: {
+			id: crypto.randomUUID(),
+			users_id: session.user.id,
+			categories_id: catResult.id,
+			amount,
+			transaction_type: type,
+			description: description || null,
+			transaction_date: new Date(date),
+			created_at: new Date(),
+			updated_at: new Date(),
+		},
+	});
+
+	if (!transResult) {
+		throw new Error("Failed creating transaction");
+	}
+
+	redirect("/dashboard");
 }

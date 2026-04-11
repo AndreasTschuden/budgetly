@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Notifications — Budgetly",
-  description: "View your account notifications",
+	title: "Notifications — Budgetly",
+	description: "View your account notifications",
 };
 
 export default function RootLayout({
-  children,
+	children,
 }: Readonly<{
-  children: React.ReactNode;
+	children: React.ReactNode;
 }>) {
-  return <>{children}</>;
+	return <>{children}</>;
 }

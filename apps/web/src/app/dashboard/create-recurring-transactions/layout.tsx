@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Create recurring transaction — Budgetly",
-  description: "Add a recurring transaction",
+	title: "Create recurring transaction — Budgetly",
+	description: "Add a recurring transaction",
 };
 
 export default function RootLayout({
-  children,
+	children,
 }: Readonly<{
-  children: React.ReactNode;
+	children: React.ReactNode;
 }>) {
-  return <>{children}</>;
+	return <>{children}</>;
 }
