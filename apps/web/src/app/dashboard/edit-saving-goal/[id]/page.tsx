@@ -1,24 +1,24 @@
+import { notFound } from "next/navigation";
 import { getSavingGoalById } from "@/actions/saving-goals";
 import { EditSavingGoalForm } from "@/components/app/forms/EditSavingGoalForm";
-import { notFound } from "next/navigation";
 
 type EditSavingGoalPageProps = {
-  params: Promise<{ id: string }>;
+	params: Promise<{ id: string }>;
 };
 
 const EditSavingGoalPage = async ({ params }: EditSavingGoalPageProps) => {
-  const { id } = await params;
-  const goal = await getSavingGoalById(id);
+	const { id } = await params;
+	const goal = await getSavingGoalById(id);
 
-  if (!goal) {
-    notFound();
-  }
+	if (!goal) {
+		notFound();
+	}
 
-  return (
-    <section className="w-full px-4 py-6">
-      <EditSavingGoalForm goal={goal} />
-    </section>
-  );
+	return (
+		<section className="w-full px-4 py-6">
+			<EditSavingGoalForm goal={goal} />
+		</section>
+	);
 };
 
 export default EditSavingGoalPage;
