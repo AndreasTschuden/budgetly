@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Forgot Password — Budgetly",
-  description: "Request a password reset for your account",
+	title: "Forgot Password — Budgetly",
+	description: "Request a password reset for your account",
 };
 
 export default function RootLayout({
-  children,
+	children,
 }: Readonly<{
-  children: React.ReactNode;
+	children: React.ReactNode;
 }>) {
-  return <>{children}</>;
-};
+	return <>{children}</>;
+}

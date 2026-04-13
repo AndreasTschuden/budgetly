@@ -1,5 +1,5 @@
 generator client {
-  provider = "prisma-client"
+  provider = "prisma-client-js"
   output   = "../src/generated/prisma"
 }
 
@@ -7,8 +7,20 @@ datasource db {
   provider = "postgresql"
 }
 
+enum Frequency {
+  DAILY
+  WEEKLY
+  MONTHLY
+  YEARLY
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+}
+
 model User {
-  id            String    @id
+  id            String    @id @default(uuid())
   name          String
   email         String    @unique
   emailVerified Boolean   @default(false)
@@ -17,15 +29,13 @@ model User {
   updatedAt     DateTime  @updatedAt
   accounts      Account[]
   sessions      Session[]
-
-  users         users?
-
+  profile       users?
 
   @@map("user")
 }
 
 model Session {
-  id        String   @id
+  id        String   @id @default(uuid())
   expiresAt DateTime
   token     String   @unique
   createdAt DateTime @default(now())
@@ -40,7 +50,7 @@ model Session {
 }
 
 model Account {
-  id                    String    @id
+  id                    String    @id @default(uuid())
   accountId             String
   providerId            String
   userId                String
@@ -60,7 +70,7 @@ model Account {
 }
 
 model Verification {
-  id         String   @id
+  id         String   @id @default(uuid())
   identifier String
   value      String
   expiresAt  DateTime
@@ -72,111 +82,120 @@ model Verification {
 }
 
 model users {
-  id           String         @id
-  email        String
-  firstname    String
-  lastname     String?
-  created_at   DateTime
-  updated_at   DateTime
-  audit_logs   audit_logs[]
-  saving_goals saving_goals[]
-  transactions transactions[]
-  recurring_transactions recurring_transactions[]
-  user_roles   user_roles[]
-  user      User    @relation(fields: [id], references: [id], onDelete: Cascade)
+  id                      String                   @id
+  email                   String                   @unique
+  firstname               String
+  lastname                String?
+  created_at              DateTime                 @default(now())
+  updated_at              DateTime                 @updatedAt
+  user                    User                     @relation(fields: [id], references: [id], onDelete: Cascade)
+  audit_logs              audit_logs[]
+  saving_goals            saving_goals[]
+  transactions            transactions[]
+  recurring_transactions  recurring_transactions[]
+  user_roles              user_roles[]
+
+  @@map("users")
 }
 
 model audit_logs {
-  id         String   @id
+  id         String   @id @default(uuid())
   users_id   String
   action     String
   entity     String?
-  entity_id  Int?
-  ip_address Int?
-  created_at DateTime
-  updated_at DateTime
+  entity_id  String?
+  ip_address String?
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
   users      users    @relation(fields: [users_id], references: [id], onDelete: Cascade)
+
+  @@index([users_id])
 }
 
 model categories {
-  id           Int            @id
-  name         String
-  type         String
-  created_at   DateTime
-  transactions transactions[]
-  recurring_transactions recurring_transactions[]
+  id                      Int                       @id @default(autoincrement())
+  name                    String
+  type                    TransactionType
+  created_at              DateTime                  @default(now())
+  transactions            transactions[]
+  recurring_transactions  recurring_transactions[]
 }
 
 model roles {
-  id          String       @id
-  name        String
+  id          String       @id @default(uuid())
+  name        String       @unique
   description String?
-  created_at  DateTime
+  created_at  DateTime     @default(now())
   user_roles  user_roles[]
-}
-
-model saving_goals {
-  id             String    @id
-  name           String
-  users_id       String
-  description    String?
-  target_amount  Decimal   @db.Decimal(1000, 2)
-  current_amount Decimal   @db.Decimal(1000, 2)
-  completed_at   DateTime?
-  created_at     DateTime
-  updated_at     DateTime
-  users          users     @relation(fields: [users_id], references: [id], onDelete: Cascade)
-}
-
-model transactions {
-  id               String     @id
-  users_id         String
-  categories_id    Int
-  amount           Decimal    @db.Decimal(1000, 2)
-  transaction_type String
-  description      String?
-  transaction_date DateTime
-  created_at       DateTime
-  updated_at       DateTime
-  categories       categories @relation(fields: [categories_id], references: [id])
-  users            users      @relation(fields: [users_id], references: [id], onDelete: Cascade)
-}
-
-model recurring_transactions {
-  id                String     @id
-  users_id          String
-  categories_id     Int
-  amount            Decimal    @db.Decimal(1000, 2)
-  transaction_type  String
-  description       String?
-  frequency         Frequency
-  interval          Int        @default(1)
-  start_date        DateTime
-  end_date          DateTime?
-  next_run_date     DateTime
-  is_active         Boolean    @default(true)
-  created_at        DateTime   @default(now())
-  updated_at        DateTime   @updatedAt
-  categories        categories @relation(fields: [categories_id], references: [id])
-  users             users      @relation(fields: [users_id], references: [id], onDelete: Cascade)
-}
-
-enum Frequency {
-  DAILY
-  WEEKLY
-  MONTHLY
-  YEARLY
 }
 
 model user_roles {
   users_id   String
   roles_id   String
-  created_at DateTime
-  roles      roles    @relation(fields: [roles_id], references: [id], onDelete: Cascade)
-  users      users    @relation(fields: [users_id], references: [id], onDelete: Cascade)
+  created_at DateTime @default(now())
+  roles      roles  @relation(fields: [roles_id], references: [id], onDelete: Cascade)
+  users      users  @relation(fields: [users_id], references: [id], onDelete: Cascade)
 
   @@id([users_id, roles_id])
 }
 
+model saving_goals {
+  id             String    @id @default(uuid())
+  name           String
+  users_id       String
+  description    String?
+  target_amount  Decimal   @db.Decimal(1000, 2)
+  current_amount Decimal   @db.Decimal(1000, 2) @default(0)
+  completed_at   DateTime?
+  created_at     DateTime  @default(now())
+  updated_at     DateTime  @updatedAt
+  users          users     @relation(fields: [users_id], references: [id], onDelete: Cascade)
 
+  @@index([users_id])
+}
 
+model transactions {
+  id                         String              @id @default(uuid())
+  users_id                   String
+  categories_id              Int
+  amount                     Decimal             @db.Decimal(1000, 2)
+  transaction_type           TransactionType
+  description                String?
+  transaction_date           DateTime
+  recurring_transaction_id   String?
+  created_at                 DateTime            @default(now())
+  updated_at                 DateTime            @updatedAt
+  categories                 categories          @relation(fields: [categories_id], references: [id])
+  users                      users               @relation(fields: [users_id], references: [id], onDelete: Cascade)
+  recurring_transaction      recurring_transactions? @relation(fields: [recurring_transaction_id], references: [id])
+
+  @@index([users_id])
+  @@index([categories_id])
+  @@index([transaction_date])
+  @@index([recurring_transaction_id])
+  @@unique([recurring_transaction_id, transaction_date])
+}
+
+model recurring_transactions {
+  id                String              @id @default(uuid())
+  users_id          String
+  categories_id     Int
+  amount            Decimal             @db.Decimal(1000, 2)
+  transaction_type  TransactionType
+  description       String?
+  frequency         Frequency
+  interval          Int                 @default(1)
+  start_date        DateTime
+  end_date          DateTime?
+  next_run_date     DateTime
+  is_active         Boolean             @default(true)
+  created_at        DateTime            @default(now())
+  updated_at        DateTime            @updatedAt
+  categories        categories          @relation(fields: [categories_id], references: [id])
+  users             users               @relation(fields: [users_id], references: [id], onDelete: Cascade)
+  transactions      transactions[]
+
+  @@index([users_id])
+  @@index([categories_id])
+  @@index([next_run_date, is_active])
+}
